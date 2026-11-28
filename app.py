@@ -344,6 +344,65 @@ def footer():
             (st.success if run.returncode == 0 else st.error)(summary)
 
 
+def gemini_key():
+    try:
+        key = st.secrets.get("GEMINI_API_KEY")
+    except Exception:  # no secrets.toml locally
+        key = None
+    return key or os.environ.get("GEMINI_API_KEY")
+
+
+@st.dialog(_("Fragen an CBAM Helper"), width="large")
+def chat_dialog():
+    api_key = gemini_key()
+    lines_ = globals().get("records") or []  # only on "Prüfen" once invoices are read
+    if lines_:
+        st.caption(_("Der Assistent kennt Ihre Rechnungen und rechnet mit denselben geprüften Werkzeugen wie die Seite."))
+    else:
+        st.caption(_("Allgemeine Fragen zu CBAM. Für Ihre eigenen Zahlen laden Sie unter „Prüfen“ Rechnungen hoch."))
+    if not api_key:
+        st.caption(_("KI-Assistent aus (kein GEMINI_API_KEY) — Sie erhalten eine feste Zusammenfassung."))
+    history = st.session_state.setdefault("chat", [])  # every click reruns the script; keep the answers
+    examples = [_("Muss ich die Zulassung beantragen?"), _("Zählt Stahl aus China, gekauft bei einem deutschen Händler?"),
+                _("Was passiert, wenn ich im Herbst noch 20 t Profile kaufe?")]
+    picked = None
+    if not history:
+        for c, ex in zip(st.columns(len(examples)), examples):
+            if c.button(ex, key=f"ex_{ex}", width="stretch"):
+                picked = ex
+    with st.form("ask", clear_on_submit=True):
+        question = st.text_input(_("Ihre Frage"), placeholder=_("z. B. Was passiert, wenn ich im Herbst noch 20 t Profile kaufe?"))
+        sent = st.form_submit_button(_("Fragen"), type="primary")
+    question = picked or (question if sent else None)
+    if question:
+        if not api_key and not lines_:  # the fixed summary needs invoices; never show "0 t" as an answer
+            text, calls = _("Ohne KI-Assistent kann ich nur Ihre Rechnungen zusammenfassen — bitte zuerst unter „Prüfen“ hochladen."), []
+        else:
+            ctx = {"lines": lines_, "year": int(globals().get("year") or date.today().year),
+                   "values": default_values, "prices": prices}
+            with st.spinner(_("CBAM Helper rechnet …")):
+                text, calls = answer(question, ctx, api_key=api_key,
+                                     language={"de": "Deutsch", "en": "Englisch"}[L])
+        history.append((question, text, calls))
+    for q, text, calls in reversed(history):
+        st.chat_message("user").write(q)
+        st.chat_message("assistant").write(text)
+        for call in calls:
+            with st.expander(f"{_('Werkzeug')}: {call['name']}({call['args'] or ''})"):
+                st.json(call["result"])
+
+
+def ask_button():
+    """Floating 'ask' button, same square look as the other buttons; call it once per page, outside any band
+    (a band's clip-path would cut off a fixed element)."""
+    st.markdown("""<style>
+.st-key-chat_fab { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 999; width: auto !important; }
+.st-key-chat_fab button { border-radius: 4px; padding: .8rem 1.6rem; min-height: 52px; font-size: 1.02rem; font-weight: 600; box-shadow: 0 8px 24px rgba(23,26,32,.18); }
+</style>""", unsafe_allow_html=True)
+    if st.button(_("💬 Frage stellen"), key="chat_fab", type="primary"):
+        chat_dialog()
+
+
 DEMO_IMPORTER = "Metallbau Gruber GmbH"
 importer = st.session_state.setdefault("importer", DEMO_IMPORTER)
 
@@ -408,6 +467,7 @@ if page == "faq":
     section(_("Hilfe"), _("Fragen & Antworten"))
     faq()
     footer()
+    ask_button()
     st.stop()
 
 # Home: landing page; the tool opens with "Los geht's" or "Prüfen"
@@ -444,6 +504,7 @@ if page == "home":
         section(_("Hilfe"), _("Fragen & Antworten"))
         faq()
         footer()
+    ask_button()
     st.stop()
 
 # What the user needs to understand before anything else: the rule in three facts
@@ -475,14 +536,6 @@ if annex is None:
 
 lines = None
 planned_lines = []  # order confirmations: planned imports, never counted as imported
-
-
-def gemini_key():
-    try:
-        key = st.secrets.get("GEMINI_API_KEY")
-    except Exception:  # no secrets.toml locally
-        key = None
-    return key or os.environ.get("GEMINI_API_KEY")
 
 
 @st.cache_data(show_spinner=False)
@@ -568,6 +621,7 @@ elif st.session_state.get("demo") == "pdf":
 if lines is None:
     st.info(_("Laden Sie Ihre Rechnungen hoch — das Ergebnis erscheint dann hier."))
     footer()
+    ask_button()
     st.stop()
 
 missing_cols = [c for c in COLUMNS if c not in lines.columns]
@@ -1027,43 +1081,6 @@ with t_what:
             else:
                 st.info(_("Für diesen KN-Code gibt es in unseren Daten keinen Standardwert."))
 
-@st.dialog(_("Fragen an CBAM Helper"), width="large")
-def chat_dialog():
-    api_key = gemini_key()
-    st.caption(_("Der Assistent kennt Ihre Rechnungen und rechnet mit denselben geprüften Werkzeugen wie die Seite.")
-               if api_key else _("KI-Assistent aus (kein GEMINI_API_KEY) — Sie erhalten eine feste Zusammenfassung."))
-    history = st.session_state.setdefault("chat", [])  # every click reruns the script; keep the answers
-    examples = [_("Muss ich die Zulassung beantragen?"), _("Warum zählen die Messing-Kugelhähne nicht?"),
-                _("Was passiert, wenn ich im Herbst noch 20 t Profile kaufe?")]
-    picked = None
-    if not history:
-        cols = st.columns(len(examples))
-        for c, ex in zip(cols, examples):
-            if c.button(ex, key=f"ex_{ex}", width="stretch"):
-                picked = ex
-    with st.form("ask", clear_on_submit=True):
-        question = st.text_input(_("Ihre Frage"), placeholder=_("z. B. Was passiert, wenn ich im Herbst noch 20 t Profile kaufe?"))
-        sent = st.form_submit_button(_("Fragen"), type="primary")
-    question = picked or (question if sent else None)
-    if question:
-        ctx = {"lines": records, "year": int(year), "values": default_values, "prices": prices}
-        with st.spinner(_("CBAM Helper rechnet …")):
-            text, calls = answer(question, ctx, api_key=api_key,
-                                 language={"de": "Deutsch", "en": "Englisch"}[L])
-        history.append((question, text, calls))
-    for q, text, calls in reversed(history):
-        st.chat_message("user").write(q)
-        st.chat_message("assistant").write(text)
-        for call in calls:
-            with st.expander(f"{_('Werkzeug')}: {call['name']}({call['args'] or ''})"):
-                st.json(call["result"])
-
-
-st.markdown("""<style>
-.st-key-chat_fab { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 999; width: auto !important; }
-.st-key-chat_fab button { border-radius: 999px; padding: .9rem 1.5rem; font-size: 1.05rem; font-weight: 600; box-shadow: 0 10px 28px rgba(23,26,32,.22); }
-</style>""", unsafe_allow_html=True)
-if st.button(_("💬 Frage stellen"), key="chat_fab", type="primary"):
-    chat_dialog()
+ask_button()
 
 footer()

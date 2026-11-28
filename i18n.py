@@ -497,6 +497,11 @@ T.update({  # law explainer + chat dialog
     'Muss ich die Zulassung beantragen?': {'en': 'Do I need to apply for the authorisation?'},
     'Warum zählen die Messing-Kugelhähne nicht?': {'en': "Why don't the brass ball valves count?"},
     '💬 Frage stellen': {'en': '💬 Ask a question'},
+    'Allgemeine Fragen zu CBAM. Für Ihre eigenen Zahlen laden Sie unter „Prüfen“ Rechnungen hoch.':
+        {'en': 'General questions about CBAM. For your own numbers, upload invoices under "Check".'},
+    'Zählt Stahl aus China, gekauft bei einem deutschen Händler?': {'en': 'Does Chinese steel bought from a German trader count?'},
+    'Ohne KI-Assistent kann ich nur Ihre Rechnungen zusammenfassen — bitte zuerst unter „Prüfen“ hochladen.':
+        {'en': 'Without the AI assistant I can only summarise your invoices — please upload them under "Check" first.'},
     'Was passiert, wenn ich im Herbst noch 20 t Profile kaufe?': {'en': 'What happens if I buy another 20 t of profiles in autumn?'},
 })
 
