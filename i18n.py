@@ -450,6 +450,11 @@ T.update({
         {"en": "{f} was uploaded twice (same content as {g}) — counted once."},
 })
 
+T.update({
+    "Andere Länder": {"en": "Other countries"},
+    "Ursprung {c}: kein CBAM (EU oder Anhang III) — zählt nicht zur 50-t-Schwelle.": {"en": "Origin {c}: no CBAM (EU or Annex III) — does not count towards the 50 t threshold."},
+})
+
 def tr(text, lang, **kw):
     """Translate a German UI text and fill its {placeholders}."""
     s = T.get(text, {}).get(lang, text)

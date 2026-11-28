@@ -962,8 +962,10 @@ with t_what:
         w1, w2, w3 = st.columns([2, 1, 1])
         w_cn = w1.text_input(_("KN-Code der Ware"), "7604 29 90")
         w_t = w2.number_input(_("Menge (t)"), min_value=0.0, value=10.0, step=1.0)
-        countries = sorted({v["country_iso"] for v in default_values})
-        w_country = w3.selectbox(_("Herkunft"), countries, index=countries.index("CN") if "CN" in countries else 0)
+        countries = sorted({v["country_iso"] for v in default_values} - {"XX"}) + ["XX", "EU", "CH", "NO"]
+        w_label = lambda c: _("Andere Länder") if c == "XX" else c
+        w_country = w3.selectbox(_("Herkunft"), countries, index=countries.index("CN") if "CN" in countries else 0,
+                                 format_func=w_label)
         try:
             w_verdict = check_annex_i(w_cn)
         except (ValueError, TypeError):
@@ -972,6 +974,8 @@ with t_what:
             st.warning(_("Bitte einen gültigen KN-Code eingeben (mindestens 4 Ziffern)."))
         elif not w_verdict["cbam"]:
             st.success(_("Keine CBAM-Ware — zählt nicht zur 50-t-Schwelle."))
+        elif origin_exemption(w_country):
+            st.success(_("Ursprung {c}: kein CBAM (EU oder Anhang III) — zählt nicht zur 50-t-Schwelle.", c=w_country))
         else:
             w_date = f"{year}-12-01" if int(year) != date.today().year else date.today().isoformat()
             base = t + planned_t
@@ -982,11 +986,11 @@ with t_what:
             (st.error if new_t > THRESHOLD_T else st.success)(
                 msg + " " + (_("Schwelle überschritten — Zulassung nötig.") if new_t > THRESHOLD_T else _("Weiter befreit.")))
             comp = []
-            for ctry in countries:
+            for ctry in dict.fromkeys([w_country, "TR", "CN", "IN", "XX"]):  # chosen country + the usual ones
                 c = estimate_cost([{**line, "origin": ctry}], prices, default_values)
                 if c["lines"]:
                     r = c["lines"][0]
-                    comp.append({_("Herkunft"): ctry, _("t CO₂ je t Ware"): n(r["factor_tco2_per_t"], ",.3f"),
+                    comp.append({_("Herkunft"): w_label(ctry), _("t CO₂ je t Ware"): n(r["factor_tco2_per_t"], ",.3f"),
                                  "t CO₂e": n(r["emissions_t"]), _("Zertifikate"): eur(r["certificate_eur"])})
             if comp:
                 st.markdown(_("Dieselbe Menge aus verschiedenen Ländern (EU-Standardwerte, Preis des Einfuhrquartals):"))
