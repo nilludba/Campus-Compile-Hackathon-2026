@@ -39,7 +39,11 @@ Three files: a PDF report with sources, a letter to the supplier asking for real
 About 200,000 EU importers of CBAM goods; 182,000 are exempt only as long as they stay under 50 t (European Commission). Above it, without authorisation, the fine is €300–500 per tonne of CO₂ on the whole year.
 
 **"Did you talk to real users?"**
-[Validation quotes — fill in after the calls.]
+Honestly: not yet with a paying customer, we had one weekend. So we tested against reality instead.
+First, real data: invoices from the internet, a real steel invoice from Azerbaijan, and 140 virtual importers whose correct answers we wrote by hand. That found 10 bugs our own demo files had hidden; now 140 of 140 decisions are right.
+Second, the problem is in official numbers: 182,000 EU importers are exempt only while they stay under 50 t, and 87 % of Austria's steel and aluminium tonnes come from inside the EU, which is exactly where people miscount. In our test, the shortcut "supplier country = origin" misses the obligation for 10 of 140 companies, €79,000–131,000 penalty each.
+Next step: interviews with Carinthian metal shops and customs brokers. The tool is free and online, so they can try it today.
+*(If we get answers before the pitch, add one line in front: "We also asked N people: a [role] told us '…'." Real quotes only, word for word.)*
 
 **"What is the practical impact for Herr Gruber?"**
 One order decides between €0, about €19,000 of certificates or a €72,000–121,000 fine — and he sees it before ordering, not after customs.
