@@ -154,6 +154,8 @@ def answer(question, ctx, api_key=None, post=_post, language="Deutsch"):
 EXTRACT_PROMPT = """Du liest eine Rechnung oder Auftragsbestätigung für einen österreichischen Importeur.
 Gib NUR JSON zurück: {"doc_type": "invoice" | "order", "invoice": Rechnungsnummer oder null,
 "date": Rechnungsdatum als YYYY-MM-DD oder null, "supplier": Name des Lieferanten/Verkäufers oder null,
+"supplier_country": Sitzland des Verkäufers als ISO-2 oder null, "buyer": Name des Käufers/Empfängers oder null,
+"ship_from": Versandland als ISO-2 oder null, "incoterm": Lieferbedingung wie "DAP Wien" oder null,
 "lines": [{"description": Warenbeschreibung, "cn": KN-/HS-Code wie gedruckt oder null,
 "net_mass_kg": Nettomasse in kg als Zahl oder null, "origin": Ursprungsland als ISO-2-Code oder null}]}.
 Regeln: eine Zeile pro Warenposition, keine Summen-, Fracht- oder Steuerzeilen. Tonnen in kg umrechnen,
@@ -183,6 +185,8 @@ def extract_document(data, name, api_key, post=_post):
     date_ = doc.get("date")
     date_ = date_ if date_ and len(str(date_)) == 10 and str(date_)[4] == "-" else parse_date(str(date_ or ""))
     meta = {"date": date_, "supplier": doc.get("supplier"), "invoice": doc.get("invoice") or name,
+            "buyer": doc.get("buyer"), "supplier_country": normalize_origin(_iso(doc.get("supplier_country"))),
+            "ship_from": normalize_origin(_iso(doc.get("ship_from"))), "incoterm": doc.get("incoterm"),
             "doc_type": "order" if doc.get("doc_type") == "order" else "invoice", "file": name, "read_by": "ai"}
     lines = []
     for l in doc.get("lines") or []:

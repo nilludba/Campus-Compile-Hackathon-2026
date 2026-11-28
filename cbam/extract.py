@@ -246,6 +246,52 @@ def _header_fields(text):
     return date, number, supplier, doc_type
 
 
+BUYER_LABEL = re.compile(r"(?<![\w-])(Empfänger|Käufer|Kunde|Rechnungsempfänger|Warenempfänger|Buyer|Bill to|Sold to|"
+                         r"Consignee|Customer|Importer|Importeur)\b", re.I)
+INCOTERM_RE = re.compile(r"\b(EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP)\b(?:\s*[–-]?\s*([A-ZÄÖÜ][\wäöüßÄÖÜ./-]*(?: [A-ZÄÖÜ][\wäöüßÄÖÜ./-]*)?))?")
+SHIP_FROM_RE = re.compile(r"(?<![\w-])(?:Versandland|Versand ab|Abgangsland|Ausfuhrland|Country of dispatch|Dispatch country|"
+                          r"Shipped from|Ship from|Country of export)\b\s*[:]?\s*([^\n]{2,40})", re.I)
+
+
+def _parties(text, supplier=None):
+    """Header facts for the risk check: buyer, seller country, country of dispatch, Incoterm.
+    Each may be None; the risk check reports what is missing instead of guessing."""
+    lines = [l.strip() for l in text.splitlines()]
+    buyer = None
+    for i, l in enumerate(lines):
+        m = BUYER_LABEL.search(l)
+        if not m:
+            continue
+        rest = l[m.end():]
+        if ":" in rest[:25]:
+            buyer = rest.split(":", 1)[1].strip(" ,")
+        elif i + 1 < len(lines) and len(rest.strip()) < 30:  # heading like "RECHNUNGSEMPFÄNGER", name on the next line
+            buyer = lines[i + 1]
+        if buyer:
+            half = buyer.split(" ")
+            n = len(half) // 2  # two-column layout: "SteelfreeStahl GmbH SteelfreeStahl GmbH"
+            if len(half) % 2 == 0 and half[:n] == half[n:]:
+                buyer = " ".join(half[:n])
+            buyer = buyer.split(",")[0].strip() or None
+            break
+    stop = next((i for i, l in enumerate(lines) if BUYER_LABEL.search(l)), min(len(lines), 10))
+    seller_country = next((c for c in (normalize_origin(l) for l in lines[:stop] if not re.fullmatch(r"[A-Za-z]{2}", l))
+                           if c), None)
+    m = SHIP_FROM_RE.search(text)
+    ship_from = None
+    if m:
+        words = m.group(1).split()
+        for k in range(min(4, len(words)), 0, -1):  # "Aserbaidschan Incoterms FCA" -> longest prefix that is a country
+            ship_from = normalize_origin(" ".join(words[:k]))
+            if ship_from:
+                break
+    head = re.search(r"(?:Incoterms?|Lieferbedingung(?:en)?|Delivery terms|Terms of delivery)[^\n]*", text, re.I)
+    m = INCOTERM_RE.search(head.group(0)) if head else None
+    m = m or INCOTERM_RE.search(text)
+    incoterm = " ".join(x for x in m.groups() if x) if m else None
+    return {"buyer": buyer, "supplier_country": seller_country, "ship_from": ship_from, "incoterm": incoterm}
+
+
 def _doc_origin(text):
     """'Ursprungsland Aserbaidschan', 'Country of origin: China', 'Warenursprung: TR' -> ISO-2."""
     m = re.search(r"\bof\s+((?:[A-Z][\w'-]*\s){0,3}[A-Z][\w'-]*)\s+origin\b", text)  # "... of United States origin"
@@ -344,7 +390,7 @@ def extract_pdf(path, name=None):
             raise ExtractionError(f"{name}: no text layer (scanned PDF?) - use vision fallback")
         date, number, supplier, doc_type = _header_fields(text)
         meta = {"date": date, "supplier": supplier, "invoice": number or name,
-                "doc_type": doc_type, "file": name}
+                "doc_type": doc_type, "file": name, **_parties(text, supplier)}
         lines = []
         for page in pdf.pages:
             for table in page.extract_tables():

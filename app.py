@@ -1,6 +1,7 @@
 """CBAM Helper — Streamlit UI. Run: streamlit run app.py"""
 
 import html
+import json
 import io
 import os
 from datetime import date
@@ -16,10 +17,12 @@ import cbam.agent
 import cbam.annex
 import cbam.cost
 import cbam.extract
+import cbam.risk
+import cbam.suggest
 
 # Streamlit Cloud keeps imported modules (and their lru caches) across a git pull. Reload every cbam
 # module whose file changed since it was loaded - in dependency order, all of them if one is stale.
-_MODS = [cbam.annex, cbam.extract, cbam.cost, cbam.agent]
+_MODS = [cbam.annex, cbam.suggest, cbam.extract, cbam.cost, cbam.agent, cbam.risk]
 if any(getattr(m, "_loaded_mtime", None) != os.path.getmtime(m.__file__) for m in _MODS):
     for m in _MODS:  # first run of a process reloads once too - cheap, and then it is known fresh
         importlib.reload(m)
@@ -28,7 +31,8 @@ if any(getattr(m, "_loaded_mtime", None) != os.path.getmtime(m.__file__) for m i
 _dv = cbam.cost.DATA_DIR / "default_values.csv"
 if cbam.cost.load_default_values.cache_info().currsize and len(cbam.cost.load_default_values()) != sum(1 for _ in open(_dv, encoding="utf-8")) - 1:
     cbam.cost.load_default_values.cache_clear()
-from cbam.agent import answer, extract_document
+from cbam.agent import answer, extract_document, _post as _agent_post
+from cbam.risk import scan as scan_risk
 from cbam.annex import check_annex_i, origin_exemption, load_annex
 from cbam.cost import estimate_cost, load_default_values, load_prices
 from cbam.documents import report_pdf, supplier_letter
@@ -116,6 +120,12 @@ div[data-testid="stMetricLabel"] p { color: #6E6E73; }
 [data-testid="stExpander"] summary svg { color: #1D1D1F !important; fill: #1D1D1F !important; }
 [data-testid="stFileUploaderDropzone"] { background: var(--glass); backdrop-filter: blur(18px); border: 1px dashed #C7C7CC; border-radius: 18px; }
 .foot { color: #86868B; font-size: .8rem; text-align: center; margin-top: 4.5rem; line-height: 1.6; }
+.risk-sum { margin: .6rem 0 0; color: #424245; font-size: .92rem; }
+.dot { display: inline-block; width: .62em; height: .62em; border-radius: 50%; margin: 0 .35em 0 .2em; vertical-align: .05em; }
+.risk-f { margin: .45rem 0; line-height: 1.45; }
+.risk-f span:not(.dot) { color: #6E6E73; font-size: .92rem; }
+.risk-q { border-collapse: collapse; font-size: .9rem; }
+.risk-q td { padding: .15rem 1.2rem .15rem 0; border-bottom: 1px solid rgba(29,29,31,.06); }
 .cta-trust { text-align: center; color: #424245; font-size: .88rem; margin-top: .7rem; }
 .next-step { background: #FFFFFF; border: 1px solid rgba(29,29,31,.1); border-left: 6px solid var(--c); border-radius: 14px;
   padding: 1.1rem 1.3rem; margin: 1.4rem 0 .6rem; }
@@ -572,6 +582,7 @@ with st.expander(_("Erkannte Positionen prüfen und korrigieren ({n})", n=len(li
 
 # Rows from uploads or hand edits may lack a weight or date; NaN must not reach the logic or the AI.
 lines = lines.copy()
+scan_lines = lines.astype(object).where(lines.notna(), None).to_dict("records")  # incl. incomplete rows
 lines["net_mass_kg"] = pd.to_numeric(lines["net_mass_kg"], errors="coerce")
 lines["date"] = pd.to_datetime(lines["date"], errors="coerce").dt.strftime("%Y-%m-%d")
 incomplete = lines["net_mass_kg"].isna() | lines["date"].isna()
@@ -746,10 +757,108 @@ if st.session_state.pop("scroll_to_result", False):  # came from "Beispiel anseh
     components.html("<script>const d=window.parent.document;const el=d.querySelector('.hero-card');"
                     "if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}</script>", height=0)
 
+# CBAM Risk Scanner: plausibility and data quality per invoice (cbam/risk.py)
+RISK_LABEL = {"low": _("🟢 Niedrig"), "medium": _("🟡 Mittel"), "high": _("🔴 Hoch")}
+RISK_DOT = {"high": "#D70015", "medium": "#BF4800", "low": "#86868B", "info": "#248A3D"}
+QUALITY_ICON = {"ok": "✅", "partial": "⚠️", "missing": "❌"}
+QUALITY_LABEL = {"supplier": _("Lieferant"), "buyer": _("Käufer"), "supplier_country": _("Sitz des Verkäufers"),
+                 "origin": _("Ursprung"), "ship_from": _("Versandland"), "cn": _("KN-Code"),
+                 "net_mass_kg": _("Gewicht"), "incoterm": _("Incoterm"), "date": _("Datum")}
+
+
+def risk_text(f):
+    """(what was found, what to do) for one finding of cbam.risk."""
+    c, p = f["code"], {k: v for k, v in f.items() if k not in ("code", "severity", "points")}
+    T = {
+        "no_cn_cbam_likely": lambda: (_("{n} Position(en) ohne KN-Code — „{item}“ ist wahrscheinlich eine CBAM-Ware.", **p),
+                              _("KN-Code beim Lieferanten oder im Zolltarif klären.")),
+        "no_cn": lambda: (_("{n} Position(en) ohne KN-Code.", **p), _("Ohne Code ist keine CBAM-Prüfung möglich.")),
+        "code_vs_description": lambda: (_("KN-Code {cn} passt nicht zur Beschreibung „{item}“.", **p),
+                                _("Code prüfen — ein falscher Code kann CBAM-Waren verstecken.")),
+        "cbam_no_mass": lambda: (_("{n} CBAM-Position(en) ohne Nettogewicht.", **p),
+                         _("Gewicht ergänzen — es zählt für die 50-t-Schwelle.")),
+        "cbam_no_origin": lambda: (_("{n} CBAM-Position(en) ohne Ursprungsland.", **p),
+                           _("Ursprung klären — er entscheidet, ob CBAM gilt und welcher Standardwert zählt.")),
+        "exempt_origin_foreign_seller": lambda: (_("Verkäufer in {seller}, Ursprung der Ware {origin}.", **p),
+                                         _("Kein CBAM, wenn der Ursprung stimmt — Ursprungsnachweis (z. B. Lieferantenerklärung) archivieren.")),
+        "cbam_origin_european_seller": lambda: (_("Verkäufer in {seller}, Ware aber mit Ursprung {origin}.", **p),
+                                        _("Trotz europäischem Lieferanten gilt CBAM — der Ursprung zählt, nicht der Sitz des Lieferanten.")),
+        "seller_origin_differs": lambda: (_("Verkäufer in {seller}, Ursprung der Ware {origin}.", **p),
+                                  _("Handelsgeschäft? Ursprungsangabe vom Lieferanten bestätigen lassen.")),
+        "ship_from_differs": lambda: (_("Versand aus {ship}, Ursprung {origin}.", **p),
+                              _("Transit oder Lager in einem anderen Land? Ursprung und Weg dokumentieren.")),
+        "ddp_declarant": lambda: (_("Lieferbedingung {incoterm}: der Verkäufer übernimmt die Verzollung.", **p),
+                          _("Klären, wer die Zollanmeldung abgibt — nur diese Person (oder ihr indirekter Vertreter) braucht die CBAM-Zulassung.")),
+        "no_incoterm": lambda: (_("Keine Lieferbedingung (Incoterm) erkannt."),
+                        _("Der Incoterm zeigt, wer verzollt und damit CBAM-pflichtig ist.")),
+        "no_date": lambda: (_("Kein Rechnungsdatum erkannt."), _("Das Datum bestimmt Jahr und Zertifikatspreis.")),
+        "no_buyer": lambda: (_("Kein Käufer/Empfänger erkannt."), _("Prüfen, ob die Rechnung auf Ihr Unternehmen lautet.")),
+        "no_supplier": lambda: (_("Kein Lieferant erkannt."), _("Für die Anfrage nach echten Emissionsdaten nötig.")),
+        "duplicate_invoice": lambda: (_("Rechnung {invoice} wurde mehrfach hochgeladen.", **p),
+                              _("Doppelte Rechnungen entfernen — sonst zählen die Tonnen doppelt.")),
+        "third_country_cbam": lambda: (_("{t} t CBAM-Ware aus einem Drittland ({seller}).", **p), _("Zählt für die 50-t-Schwelle.")),
+        "all_exempt": lambda: (_("Alle Anhang-I-Waren haben Ursprung EU oder Anhang III."),
+                       _("Kein CBAM — Ursprungsnachweise aufbewahren.")),
+        "over_threshold": lambda: (_("Jahresmenge {t} t — über 50 t.", **p), _("Zulassung als CBAM-Anmelder nötig (Checkliste).")),
+        "order_crosses": lambda: (_("Mit der geplanten Lieferung {t} t — über 50 t.", **p), _("Vor der Lieferung entscheiden.")),
+    }
+    return T[c]() if c in T else (c, "")
+
+
+@st.cache_data(show_spinner=False)
+def _risk_explain(findings_json, lang):
+    """Plain-language summary of the findings - the AI rewords, it adds no facts."""
+    prompt = ("Erkläre einem Kleinunternehmer in 2-3 einfachen Sätzen auf " + ("Englisch" if lang == "en" else "Deutsch")
+              + ", was diese Prüfergebnisse zu einer Rechnung bedeuten und was er zuerst tun sollte. Nutze NUR diese "
+              "Punkte, erfinde nichts, keine Zahlen, die nicht darin stehen:\n" + findings_json)
+    reply = _agent_post({"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                         "generationConfig": {"temperature": 0.2}}, gemini_key())
+    return "".join(x.get("text", "") for x in reply["candidates"][0]["content"].get("parts", [])).strip()
+
+
+risk = scan_risk(scan_lines, total_t=status["total_t"], planned_total_t=total_after if planned_t else None)
+_n = {lv: sum(d["level"] == lv for d in risk["documents"]) for lv in ("high", "medium", "low")}
+st.markdown(f"<div class='risk-sum'><b>{_('Risiko-Check')}:</b> "
+            + " · ".join(f"<span class='dot' style='background:{RISK_DOT[lv]}'></span>{_n[lv]} {RISK_LABEL[lv].split(' ', 1)[1]}"
+                         for lv in ("high", "medium", "low") if _n[lv])
+            + f" — {_('Details im Reiter „Risiko-Check“ unten.')}</div>", unsafe_allow_html=True)
+
 # Step 3: details and actions
 section(_("Schritt 3"), _("Was jetzt?"))
-t_act, t_goods, t_cost, t_what, t_ask = st.tabs([_("Nächste Schritte"), _("Waren"), _("Kosten"),
-                                                 _("Was wäre wenn"), _("Fragen")])
+t_act, t_risk, t_goods, t_cost, t_what, t_ask = st.tabs([_("Nächste Schritte"), _("Risiko-Check"), _("Waren"), _("Kosten"),
+                                                         _("Was wäre wenn"), _("Fragen")])
+
+with t_risk:
+    st.markdown(_("Prüft jede Rechnung auf Lücken und Widersprüche, die später bei Zoll oder CBAM Ärger machen. "
+                  "Feste Regeln, jede Auffälligkeit hat Punkte — der Score ist ihre Summe."))
+    for f in risk["overall"]:
+        what, todo = risk_text(f)
+        st.error(f"**{what}** {todo}")
+    for d in risk["documents"]:
+        head = (f"{RISK_LABEL[d['level']]} {d['score']}/100 · {d['invoice']}"
+                + (f" · {d['supplier']}" if d.get("supplier") else "")
+                + (f" · {_('Auftragsbestätigung')}" if d["doc_type"] == "order" else ""))
+        with st.expander(head, expanded=d["level"] != "low"):
+            if not d["findings"]:
+                st.markdown(_("Keine Auffälligkeiten."))
+            for f in d["findings"]:
+                what, todo = risk_text(f)
+                dot = RISK_DOT[f["severity"]]
+                pts = f" (+{f['points']})" if f["points"] else ""
+                st.markdown(f"<div class='risk-f'><span class='dot' style='background:{dot}'></span>"
+                            f"<b>{html.escape(what)}</b>{pts}<br><span>{html.escape(todo)}</span></div>",
+                            unsafe_allow_html=True)
+            q = d["quality"]
+            st.markdown(_("**Datenqualität**"))
+            st.markdown("<table class='risk-q'>" + "".join(
+                f"<tr><td>{QUALITY_LABEL[k]}</td><td>{QUALITY_ICON[v]}</td></tr>" for k, v in q.items()) + "</table>",
+                unsafe_allow_html=True)
+            if gemini_key() and d["findings"] and st.button(_("In einfacher Sprache erklären (KI)"), key=f"risk_ai_{d['file']}"):
+                with st.spinner(_("Die KI formuliert …")):
+                    try:
+                        st.info(_risk_explain(json.dumps([risk_text(f) for f in d["findings"]], ensure_ascii=False), L))
+                    except Exception as e:  # API down: the findings above already say everything
+                        st.warning(_("KI gerade nicht erreichbar.") + f" ({type(e).__name__})")
 
 with t_act:
     a, b, c = st.columns(3)
