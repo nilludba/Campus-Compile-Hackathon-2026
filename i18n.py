@@ -445,6 +445,11 @@ T.update({
         {"en": "No CBAM for this item if the origin is correct — keep the proof of origin (e.g. supplier’s declaration)."},
 })
 
+T.update({
+    "{f} ist doppelt hochgeladen (gleicher Inhalt wie {g}) — nur einmal gezählt.":
+        {"en": "{f} was uploaded twice (same content as {g}) — counted once."},
+})
+
 def tr(text, lang, **kw):
     """Translate a German UI text and fill its {placeholders}."""
     s = T.get(text, {}).get(lang, text)

@@ -476,6 +476,15 @@ def _read(blobs, parser_version=None):
 def use_documents(blobs):
     """blobs: list of (bytes, file name), PDF or CSV. Returns invoice lines as DataFrame (or None)."""
     global planned_lines
+    seen, unique = {}, []
+    for data, name in blobs:  # the same file uploaded twice would count its tonnes twice
+        key = __import__("hashlib").sha1(data).hexdigest()
+        if key in seen:
+            st.warning(_("{f} ist doppelt hochgeladen (gleicher Inhalt wie {g}) — nur einmal gezählt.", f=name, g=seen[key]))
+            continue
+        seen[key] = name
+        unique.append((data, name))
+    blobs = unique
     imported, planned_lines, errors = _read(tuple(blobs), PARSER_VERSION)
     planned_lines = list(planned_lines)
     imported = list(imported)
