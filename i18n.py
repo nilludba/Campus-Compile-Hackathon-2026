@@ -455,6 +455,27 @@ T.update({
     "Ursprung {c}: kein CBAM (EU oder Anhang III) — zählt nicht zur 50-t-Schwelle.": {"en": "Origin {c}: no CBAM (EU or Annex III) — does not count towards the 50 t threshold."},
 })
 
+T.update({  # CN suggestions added after the field test (eval/)
+    'Abfälle und Schrott aus Aluminium (kein CBAM)': {'en': 'Aluminium waste and scrap (not CBAM)'},
+    'Abfälle und Schrott aus Eisen oder Stahl (kein CBAM)': {'en': 'Iron or steel waste and scrap (not CBAM)'},
+    'Haushaltsartikel aus Aluminium (kein CBAM)': {'en': 'Aluminium household articles (not CBAM)'},
+    'Haushaltsartikel aus Eisen oder Stahl (kein CBAM)': {'en': 'Iron or steel household articles (not CBAM)'},
+    'Litzen, Seile, Kabel aus Eisen oder Stahl (kein CBAM)': {'en': 'Stranded wire, ropes, cables of iron or steel (not CBAM)'},
+    'Andere gegossene Waren aus Eisen oder Stahl (kein CBAM)': {'en': 'Other cast articles of iron or steel (not CBAM)'},
+    'Ferrosilicium (kein CBAM)': {'en': 'Ferro-silicon (not CBAM)'},
+    'Ferromangan': {'en': 'Ferro-manganese'},
+    'Ferrochrom': {'en': 'Ferro-chromium'},
+    'Ferronickel': {'en': 'Ferro-nickel'},
+    'Beschläge aus unedlen Metallen (kein CBAM)': {'en': 'Base-metal mountings and fittings (not CBAM)'},
+    'Harnstoff (Düngemittel)': {'en': 'Urea (fertiliser)'},
+    'Düngemittel mit Phosphor und Kalium (kein CBAM)': {'en': 'Fertiliser with phosphorus and potassium (not CBAM)'},
+    'Mischdüngemittel — Zusammensetzung prüfen': {'en': 'Mixed fertiliser — check the composition'},
+    'Betonstahl (Stäbe, gerippt)': {'en': 'Reinforcing steel (ribbed bars)'},
+    'Aluminium in Rohform': {'en': 'Unwrought aluminium'},
+    'Andere Waren aus Eisen oder Stahl': {'en': 'Other articles of iron or steel'},
+})
+
+
 def tr(text, lang, **kw):
     """Translate a German UI text and fill its {placeholders}."""
     s = T.get(text, {}).get(lang, text)
