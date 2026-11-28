@@ -1,0 +1,316 @@
+{
+ "sets": {
+  "invoices": {
+   "label": "Round 1 (bug hunt)",
+   "companies": 40,
+   "files": 124,
+   "lines": 164,
+   "origin_countries": 33,
+   "layouts": [
+    "de",
+    "en",
+    "export.csv",
+    "us"
+   ],
+   "obliged": 16,
+   "site_decision_ok": 1.0,
+   "before_decision_ok": 0.675,
+   "site_tonnes_ok": 0.975,
+   "before_tonnes_ok": 0.3,
+   "line_fields": {
+    "lines_found": 1.0,
+    "cn_ok": 1.0,
+    "kg_ok": 1.0,
+    "origin_ok": 1.0
+   },
+   "before_line_fields": {
+    "lines_found": 0.6707317073170732,
+    "cn_ok": 1.0,
+    "kg_ok": 0.8545454545454545,
+    "origin_ok": 0.9545454545454546
+   },
+   "median_s": 0.052,
+   "max_s": 0.142,
+   "baselines": {
+    "all_metal_invoices": {
+     "decision_ok": 0.825,
+     "missed_obligation": 0,
+     "false_alarm": 7,
+     "penalty_exposure_eur": [
+      0,
+      0
+     ],
+     "missed_ids": [],
+     "false_alarm_ids": [
+      "R07",
+      "R09",
+      "R18",
+      "R22",
+      "T01_eu_supplier_only",
+      "T03_swiss_norway_origin",
+      "T04_scrap_and_exclusions"
+     ]
+    },
+    "supplier_seat_as_origin": {
+     "decision_ok": 0.95,
+     "missed_obligation": 2,
+     "false_alarm": 0,
+     "penalty_exposure_eur": [
+      157872.3,
+      263120.5
+     ],
+     "missed_ids": [
+      "T02_cn_via_german_trader",
+      "T16_liechtenstein_trader_indian_origin"
+     ],
+     "false_alarm_ids": []
+    },
+    "invoices_only": {
+     "decision_ok": 0.95,
+     "missed_obligation": 2,
+     "false_alarm": 0,
+     "penalty_exposure_eur": [
+      149183.50944,
+      248639.1824
+     ],
+     "missed_ids": [
+      "R08",
+      "T05_order_crosses"
+     ],
+     "false_alarm_ids": []
+    }
+   },
+   "site_missed_obligation": 0,
+   "site_false_alarm": 0
+  },
+  "holdout": {
+   "label": "Round 2 (control)",
+   "companies": 40,
+   "files": 194,
+   "lines": 644,
+   "origin_countries": 38,
+   "layouts": [
+    "de",
+    "en",
+    "us"
+   ],
+   "obliged": 18,
+   "site_decision_ok": 1.0,
+   "before_decision_ok": 0.65,
+   "site_tonnes_ok": 1.0,
+   "before_tonnes_ok": 0.05,
+   "line_fields": {
+    "lines_found": 1.0,
+    "cn_ok": 1.0,
+    "kg_ok": 1.0,
+    "origin_ok": 1.0
+   },
+   "before_line_fields": {
+    "lines_found": 0.8881987577639752,
+    "cn_ok": 0.22377622377622378,
+    "kg_ok": 0.972027972027972,
+    "origin_ok": 0.8653846153846154
+   },
+   "median_s": 0.18,
+   "max_s": 0.574,
+   "baselines": {
+    "all_metal_invoices": {
+     "decision_ok": 0.675,
+     "missed_obligation": 0,
+     "false_alarm": 13,
+     "penalty_exposure_eur": [
+      0,
+      0
+     ],
+     "missed_ids": [],
+     "false_alarm_ids": [
+      "H09",
+      "H10",
+      "H13",
+      "H14",
+      "H15",
+      "H19",
+      "H21",
+      "H23",
+      "H25",
+      "H27",
+      "H28",
+      "H30",
+      "H40"
+     ]
+    },
+    "supplier_seat_as_origin": {
+     "decision_ok": 0.875,
+     "missed_obligation": 5,
+     "false_alarm": 0,
+     "penalty_exposure_eur": [
+      419084.47589999996,
+      698474.1265
+     ],
+     "missed_ids": [
+      "H17",
+      "H18",
+      "H22",
+      "H29",
+      "H31"
+     ],
+     "false_alarm_ids": []
+    },
+    "invoices_only": {
+     "decision_ok": 0.925,
+     "missed_obligation": 3,
+     "false_alarm": 0,
+     "penalty_exposure_eur": [
+      126543.93936,
+      210906.5656
+     ],
+     "missed_ids": [
+      "H04",
+      "H11",
+      "H31"
+     ],
+     "false_alarm_ids": []
+    }
+   },
+   "site_missed_obligation": 0,
+   "site_false_alarm": 0
+  },
+  "final": {
+   "label": "Round 3 (fresh, unseen)",
+   "companies": 60,
+   "files": 283,
+   "lines": 1001,
+   "origin_countries": 38,
+   "layouts": [
+    "de",
+    "en",
+    "us"
+   ],
+   "obliged": 29,
+   "site_decision_ok": 1.0,
+   "before_decision_ok": 0.6166666666666667,
+   "site_tonnes_ok": 1.0,
+   "before_tonnes_ok": 0.11666666666666667,
+   "line_fields": {
+    "lines_found": 1.0,
+    "cn_ok": 1.0,
+    "kg_ok": 1.0,
+    "origin_ok": 1.0
+   },
+   "before_line_fields": {
+    "lines_found": 0.8961038961038961,
+    "cn_ok": 0.22408026755852842,
+    "kg_ok": 0.9832775919732442,
+    "origin_ok": 0.8127090301003345
+   },
+   "median_s": 0.143,
+   "max_s": 0.505,
+   "baselines": {
+    "all_metal_invoices": {
+     "decision_ok": 0.7166666666666667,
+     "missed_obligation": 0,
+     "false_alarm": 17,
+     "penalty_exposure_eur": [
+      0,
+      0
+     ],
+     "missed_ids": [],
+     "false_alarm_ids": [
+      "F10",
+      "F11",
+      "F16",
+      "F18",
+      "F20",
+      "F23",
+      "F31",
+      "F32",
+      "F39",
+      "F40",
+      "F41",
+      "F43",
+      "F44",
+      "F46",
+      "F50",
+      "F53",
+      "F54"
+     ]
+    },
+    "supplier_seat_as_origin": {
+     "decision_ok": 0.95,
+     "missed_obligation": 3,
+     "false_alarm": 0,
+     "penalty_exposure_eur": [
+      209087.09000999999,
+      348478.48335
+     ],
+     "missed_ids": [
+      "F05",
+      "F24",
+      "F28"
+     ],
+     "false_alarm_ids": []
+    },
+    "invoices_only": {
+     "decision_ok": 0.9666666666666667,
+     "missed_obligation": 2,
+     "false_alarm": 0,
+     "penalty_exposure_eur": [
+      99374.82446999999,
+      165624.70745
+     ],
+     "missed_ids": [
+      "F21",
+      "F57"
+     ],
+     "false_alarm_ids": []
+    }
+   },
+   "site_missed_obligation": 0,
+   "site_false_alarm": 0
+  }
+ },
+ "pooled": {
+  "n": 140,
+  "site_ok": 140,
+  "before_ok": 90,
+  "base_ok": {
+   "all_metal_invoices": 103,
+   "supplier_seat_as_origin": 130,
+   "invoices_only": 133
+  },
+  "missed": {
+   "all_metal_invoices": 0,
+   "supplier_seat_as_origin": 10,
+   "invoices_only": 7
+  },
+  "false_alarm": {
+   "all_metal_invoices": 37,
+   "supplier_seat_as_origin": 0,
+   "invoices_only": 0
+  },
+  "penalty_low": {
+   "all_metal_invoices": 0,
+   "supplier_seat_as_origin": 786043.8659099999,
+   "invoices_only": 375102.27327
+  },
+  "penalty_high": {
+   "all_metal_invoices": 0,
+   "supplier_seat_as_origin": 1310073.1098500001,
+   "invoices_only": 625170.45545
+  },
+  "needless_cert": {
+   "all_metal_invoices": 204537.51537151198,
+   "supplier_seat_as_origin": 0,
+   "invoices_only": 0
+  }
+ },
+ "eurostat": {
+  "period": "2026-01..2026-08",
+  "at_extra_eu_t": 661738.233,
+  "at_intra_eu_t": 4394027.126,
+  "intra_share": 0.8691121549337709,
+  "at_share_of_eu_extra": 0.014997990328183521,
+  "est_at_cbam_importers": 2999.598065636704,
+  "est_at_exempt": 2729.634239729401
+ }
+}

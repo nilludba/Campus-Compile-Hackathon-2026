@@ -5,3 +5,9 @@ __pycache__/
 .env
 .streamlit/secrets.toml
 .DS_Store
+
+# field test: generated invoices (recreate with python eval/companies.py)
+eval/invoices/
+eval/holdout/
+eval/final/
+eval/__pycache__/

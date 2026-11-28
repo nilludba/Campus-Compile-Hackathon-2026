@@ -1,0 +1,3585 @@
+{
+ "run": "2026-11-28",
+ "summary": {
+  "companies": 40,
+  "invoices_and_files": 124,
+  "truth_lines": 164,
+  "lines_found": 1.0,
+  "cn_ok": 1.0,
+  "kg_ok": 1.0,
+  "origin_ok": 1.0,
+  "cbam_ok": 1.0,
+  "tonnes_ok": 0.975,
+  "site_decision_ok": 1.0,
+  "baseline_decision_ok": {
+   "all_metal_invoices": 0.825,
+   "supplier_seat_as_origin": 0.95,
+   "invoices_only": 0.95
+  },
+  "median_seconds_per_company": 0.052,
+  "max_seconds_per_company": 0.142,
+  "obliged_companies": 16
+ },
+ "companies": [
+  {
+   "id": "R01",
+   "profile": "Zufälliger Importeur, Ziel 8 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "8 t aus Drittstaaten",
+   "truth_t": 8.0,
+   "truth_planned_t": 4.157,
+   "truth_obliged": false,
+   "site_t": 8.0,
+   "site_planned_t": 4.157,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 12.157200000000001,
+    "supplier_seat_as_origin": 12.157200000000001,
+    "invoices_only": 8.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.057,
+   "files": 3,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 2180.27616312,
+   "lines": [
+    {
+     "invoice": "MA-2026-0033",
+     "cn": "7304 19 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 4134.5,
+     "got_origin": "MA",
+     "got_cn": "7304 19 10"
+    },
+    {
+     "invoice": "TH-2026-0034",
+     "cn": "7210 49 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 3865.5,
+     "got_origin": "TH",
+     "got_cn": "7210 49 00"
+    },
+    {
+     "invoice": "VN-2026-0035",
+     "cn": "7304 19 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": null,
+     "got_kg": 4157.2,
+     "got_origin": "VN",
+     "got_cn": "7304 19 10"
+    }
+   ]
+  },
+  {
+   "id": "R02",
+   "profile": "Zufälliger Importeur, Ziel 15 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "15 t aus Drittstaaten",
+   "truth_t": 15.0,
+   "truth_planned_t": 3.674,
+   "truth_obliged": false,
+   "site_t": 15.0,
+   "site_planned_t": 3.674,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 23.9683,
+    "supplier_seat_as_origin": 18.673599999999997,
+    "invoices_only": 14.9999
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.092,
+   "files": 5,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 2667.0955463284,
+   "lines": [
+    {
+     "invoice": "VN-2026-0036",
+     "cn": "7210 49 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 2838.127,
+     "got_origin": "VN",
+     "got_cn": "7210 49 00"
+    },
+    {
+     "invoice": "BR-2026-0037",
+     "cn": "7210 49 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 6175.4,
+     "got_origin": "BR",
+     "got_cn": "7210 49 00"
+    },
+    {
+     "invoice": "RS-2026-0038",
+     "cn": "7318 15 88",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 2922.949,
+     "got_origin": "RS",
+     "got_cn": "7318 15 88"
+    },
+    {
+     "invoice": "RS-2026-0038",
+     "cn": "7615 10 80",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 5294.784,
+     "got_origin": "RS",
+     "got_cn": "7615 10 80"
+    },
+    {
+     "invoice": "BR-2026-0039",
+     "cn": "7606 12 99",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 3063.3,
+     "got_origin": "BR",
+     "got_cn": "7606 12 99"
+    },
+    {
+     "invoice": "TH-2026-0040",
+     "cn": "7210 49 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": null,
+     "got_kg": 3673.7,
+     "got_origin": "TH",
+     "got_cn": "7210 49 00"
+    }
+   ]
+  },
+  {
+   "id": "R03",
+   "profile": "Zufälliger Importeur, Ziel 22 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "22 t aus Drittstaaten",
+   "truth_t": 22.0,
+   "truth_planned_t": 11.772,
+   "truth_obliged": false,
+   "site_t": 22.0,
+   "site_planned_t": 11.772,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 44.8101,
+    "supplier_seat_as_origin": 33.7722,
+    "invoices_only": 22.0001
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.114,
+   "files": 6,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 3625.9418618016,
+   "lines": [
+    {
+     "invoice": "JP-2026-0041",
+     "cn": "7326 90 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 2344.4,
+     "got_origin": "JP",
+     "got_cn": "7326 90 98"
+    },
+    {
+     "invoice": "JP-2026-0041",
+     "cn": "8544 49 93",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 4037.1,
+     "got_origin": "JP",
+     "got_cn": "8544 49 93"
+    },
+    {
+     "invoice": "BA-2026-0042",
+     "cn": "7219 33 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 7973.0,
+     "got_origin": "BA",
+     "got_cn": "7219 33 10"
+    },
+    {
+     "invoice": "MA-2026-0043",
+     "cn": "7616 99 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 5697.12,
+     "got_origin": "MA",
+     "got_cn": "7616 99 10"
+    },
+    {
+     "invoice": "CA-2026-0044",
+     "cn": "7202 11 20",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 5985.0,
+     "got_origin": "CA",
+     "got_cn": "7202 11 20"
+    },
+    {
+     "invoice": "CA-2026-0044",
+     "cn": "7202 21 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 2193.0,
+     "got_origin": "CA",
+     "got_cn": "7202 21 00"
+    },
+    {
+     "invoice": "NO-2026-0045",
+     "cn": "7601 10 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 8844.5,
+     "got_origin": "NO",
+     "got_cn": "7601 10 00"
+    },
+    {
+     "invoice": "TH-2026-0046",
+     "cn": "7213 91 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": null,
+     "got_kg": 11772.1,
+     "got_origin": "TH",
+     "got_cn": "7213 91 10"
+    }
+   ]
+  },
+  {
+   "id": "R04",
+   "profile": "Zufälliger Importeur, Ziel 30 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "30 t aus Drittstaaten",
+   "truth_t": 30.0,
+   "truth_planned_t": 9.18,
+   "truth_obliged": false,
+   "site_t": 30.0,
+   "site_planned_t": 9.18,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 43.032799999999995,
+    "supplier_seat_as_origin": 39.179899999999996,
+    "invoices_only": 30.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.054,
+   "files": 3,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 5338.398561407999,
+   "lines": [
+    {
+     "invoice": "TW-2026-0047",
+     "cn": "7616 99 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 19967.6,
+     "got_origin": "TW",
+     "got_cn": "7616 99 10"
+    },
+    {
+     "invoice": "TW-2026-0047",
+     "cn": "3926 90 97",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 4448.9,
+     "got_origin": "TW",
+     "got_cn": "3926 90 97"
+    },
+    {
+     "invoice": "TH-2026-0048",
+     "cn": "7219 33 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 10032.4,
+     "got_origin": "TH",
+     "got_cn": "7219 33 10"
+    },
+    {
+     "invoice": "TH-2026-0048",
+     "cn": "7615 10 80",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 3852.9,
+     "got_origin": "TH",
+     "got_cn": "7615 10 80"
+    },
+    {
+     "invoice": "UA-2026-0049",
+     "cn": "7202 11 20",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": null,
+     "got_kg": 9179.9,
+     "got_origin": "UA",
+     "got_cn": "7202 11 20"
+    }
+   ]
+  },
+  {
+   "id": "R05",
+   "profile": "Zufälliger Importeur, Ziel 36 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "36 t aus Drittstaaten",
+   "truth_t": 36.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 36.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 39.1364,
+    "supplier_seat_as_origin": 36.0,
+    "invoices_only": 36.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.049,
+   "files": 3,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 6660.67454872848,
+   "lines": [
+    {
+     "invoice": "UA-2026-0050",
+     "cn": "7306 30 77",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 13312.9,
+     "got_origin": "UA",
+     "got_cn": "7306 30 77"
+    },
+    {
+     "invoice": "MX-2026-0051",
+     "cn": "7210 49 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 14538.0,
+     "got_origin": "MX",
+     "got_cn": "7210 49 00"
+    },
+    {
+     "invoice": "AZ-2026-0052",
+     "cn": "7216 33 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 8149.241,
+     "got_origin": "AZ",
+     "got_cn": "7216 33 10"
+    },
+    {
+     "invoice": "AZ-2026-0052",
+     "cn": "7317 00 80",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 3136.591,
+     "got_origin": "AZ",
+     "got_cn": "7317 00 80"
+    }
+   ]
+  },
+  {
+   "id": "R06",
+   "profile": "Zufälliger Importeur, Ziel 42 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "42 t aus Drittstaaten",
+   "truth_t": 42.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 42.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "near",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 44.109199999999994,
+    "supplier_seat_as_origin": 42.0,
+    "invoices_only": 42.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.082,
+   "files": 4,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 8081.032594775999,
+   "lines": [
+    {
+     "invoice": "CA-2026-0053",
+     "cn": "7616 99 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 10046.3,
+     "got_origin": "CA",
+     "got_cn": "7616 99 10"
+    },
+    {
+     "invoice": "CA-2026-0053",
+     "cn": "8544 49 93",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 2056.2,
+     "got_origin": "CA",
+     "got_cn": "8544 49 93"
+    },
+    {
+     "invoice": "BR-2026-0054",
+     "cn": "7608 20 81",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 16530.8,
+     "got_origin": "BR",
+     "got_cn": "7608 20 81"
+    },
+    {
+     "invoice": "BR-2026-0054",
+     "cn": "7615 10 80",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 2109.2,
+     "got_origin": "BR",
+     "got_cn": "7615 10 80"
+    },
+    {
+     "invoice": "EG-2026-0055",
+     "cn": "7606 12 99",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 9583.7,
+     "got_origin": "EG",
+     "got_cn": "7606 12 99"
+    },
+    {
+     "invoice": "MA-2026-0056",
+     "cn": "7608 20 81",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 5839.2,
+     "got_origin": "MA",
+     "got_cn": "7608 20 81"
+    }
+   ]
+  },
+  {
+   "id": "R07",
+   "profile": "Zufälliger Importeur, Ziel 46 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "46 t aus Drittstaaten",
+   "truth_t": 46.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 46.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "near",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 55.9684,
+    "supplier_seat_as_origin": 46.0,
+    "invoices_only": 46.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": false,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.111,
+   "files": 5,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 11549.8135387176,
+   "lines": [
+    {
+     "invoice": "MA-2026-0057",
+     "cn": "7210 49 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 5688.8,
+     "got_origin": "MA",
+     "got_cn": "7210 49 00"
+    },
+    {
+     "invoice": "AE-2026-0058",
+     "cn": "7604 29 90",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 10689.2,
+     "got_origin": "AE",
+     "got_cn": "7604 29 90"
+    },
+    {
+     "invoice": "VN-2026-0059",
+     "cn": "7208 51 20",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 17164.842,
+     "got_origin": "VN",
+     "got_cn": "7208 51 20"
+    },
+    {
+     "invoice": "AE-2026-0060",
+     "cn": "7216 33 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 12457.2,
+     "got_origin": "AE",
+     "got_cn": "7216 33 10"
+    },
+    {
+     "invoice": "LI-2026-0061",
+     "cn": "7606 12 99",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 9968.4,
+     "got_origin": "LI",
+     "got_cn": "7606 12 99"
+    }
+   ]
+  },
+  {
+   "id": "R08",
+   "profile": "Zufälliger Importeur, Ziel 48 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "48 t aus Drittstaaten",
+   "truth_t": 48.0,
+   "truth_planned_t": 11.966,
+   "truth_obliged": true,
+   "site_t": 48.0,
+   "site_planned_t": 11.966,
+   "site_obliged": true,
+   "site_status": "near",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 84.43759999999999,
+    "supplier_seat_as_origin": 59.965799999999994,
+    "invoices_only": 48.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": false
+   },
+   "seconds": 0.121,
+   "files": 6,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [
+    "order_crosses"
+   ],
+   "certificates_eur": 13182.962947679998,
+   "lines": [
+    {
+     "invoice": "AE-2026-0062",
+     "cn": "7306 30 77",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 13418.0,
+     "got_origin": "AE",
+     "got_cn": "7306 30 77"
+    },
+    {
+     "invoice": "AE-2026-0062",
+     "cn": "8302 10 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 5935.0,
+     "got_origin": "AE",
+     "got_cn": "8302 10 00"
+    },
+    {
+     "invoice": "KR-2026-0063",
+     "cn": "7306 30 77",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 9275.3,
+     "got_origin": "KR",
+     "got_cn": "7306 30 77"
+    },
+    {
+     "invoice": "GB-2026-0064",
+     "cn": "7616 99 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 11963.8,
+     "got_origin": "GB",
+     "got_cn": "7616 99 10"
+    },
+    {
+     "invoice": "GB-2026-0064",
+     "cn": "7602 00 90",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 2473.6,
+     "got_origin": "GB",
+     "got_cn": "7602 00 90"
+    },
+    {
+     "invoice": "XK-2026-0065",
+     "cn": "7216 33 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 13343.1,
+     "got_origin": "XK",
+     "got_cn": "7216 33 10"
+    },
+    {
+     "invoice": "DE-2026-0066",
+     "cn": "7304 19 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 21998.2,
+     "got_origin": "DE",
+     "got_cn": "7304 19 10"
+    },
+    {
+     "invoice": "XK-2026-0067",
+     "cn": "7213 91 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": null,
+     "got_kg": 11965.8,
+     "got_origin": "XK",
+     "got_cn": "7213 91 10"
+    }
+   ]
+  },
+  {
+   "id": "R09",
+   "profile": "Zufälliger Importeur, Ziel 49.5 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "49.5 t aus Drittstaaten",
+   "truth_t": 49.5,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 49.5,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "near",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 53.7892,
+    "supplier_seat_as_origin": 49.5,
+    "invoices_only": 49.5
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": false,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.057,
+   "files": 2,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 20184.184209167997,
+   "lines": [
+    {
+     "invoice": "MY-2026-0068",
+     "cn": "7606 12 99",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 13496.7,
+     "got_origin": "MY",
+     "got_cn": "7606 12 99"
+    },
+    {
+     "invoice": "MY-2026-0068",
+     "cn": "8481 80 85",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 5240.7,
+     "got_origin": "MY",
+     "got_cn": "8481 80 85"
+    },
+    {
+     "invoice": "EG-2026-0069",
+     "cn": "7308 90 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 36003.0,
+     "got_origin": "EG",
+     "got_cn": "7308 90 98"
+    },
+    {
+     "invoice": "EG-2026-0069",
+     "cn": "7317 00 80",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 4289.0,
+     "got_origin": "EG",
+     "got_cn": "7317 00 80"
+    }
+   ]
+  },
+  {
+   "id": "R10",
+   "profile": "Zufälliger Importeur, Ziel 52 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "52 t aus Drittstaaten",
+   "truth_t": 52.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": true,
+   "site_t": 52.0,
+   "site_planned_t": 0.0,
+   "site_obliged": true,
+   "site_status": "over",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 52.0,
+    "supplier_seat_as_origin": 52.0,
+    "invoices_only": 52.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.06,
+   "files": 3,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [
+    "over_threshold"
+   ],
+   "certificates_eur": 10295.16140172,
+   "lines": [
+    {
+     "invoice": "BA-2026-0070",
+     "cn": "7308 90 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 12118.3,
+     "got_origin": "BA",
+     "got_cn": "7308 90 98"
+    },
+    {
+     "invoice": "TW-2026-0071",
+     "cn": "7216 33 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 15518.4,
+     "got_origin": "TW",
+     "got_cn": "7216 33 10"
+    },
+    {
+     "invoice": "AE-2026-0072",
+     "cn": "7610 90 90",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 24363.3,
+     "got_origin": "AE",
+     "got_cn": "7610 90 90"
+    }
+   ]
+  },
+  {
+   "id": "R11",
+   "profile": "Zufälliger Importeur, Ziel 55 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "55 t aus Drittstaaten",
+   "truth_t": 55.0,
+   "truth_planned_t": 5.904,
+   "truth_obliged": true,
+   "site_t": 55.0,
+   "site_planned_t": 5.904,
+   "site_obliged": true,
+   "site_status": "over",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 61.636900000000004,
+    "supplier_seat_as_origin": 60.90410000000001,
+    "invoices_only": 55.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.051,
+   "files": 3,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [
+    "over_threshold"
+   ],
+   "certificates_eur": 8600.811946573438,
+   "lines": [
+    {
+     "invoice": "IN-2026-0073",
+     "cn": "7601 10 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 36910.172,
+     "got_origin": "IN",
+     "got_cn": "7601 10 00"
+    },
+    {
+     "invoice": "TH-2026-0074",
+     "cn": "7213 91 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 18089.7,
+     "got_origin": "TH",
+     "got_cn": "7213 91 10"
+    },
+    {
+     "invoice": "TH-2026-0074",
+     "cn": "7312 10 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 732.8,
+     "got_origin": "TH",
+     "got_cn": "7312 10 98"
+    },
+    {
+     "invoice": "MX-2026-0075",
+     "cn": "7202 11 20",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": null,
+     "got_kg": 5904.1,
+     "got_origin": "MX",
+     "got_cn": "7202 11 20"
+    }
+   ]
+  },
+  {
+   "id": "R12",
+   "profile": "Zufälliger Importeur, Ziel 60 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "60 t aus Drittstaaten",
+   "truth_t": 60.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": true,
+   "site_t": 60.0,
+   "site_planned_t": 0.0,
+   "site_obliged": true,
+   "site_status": "over",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 75.5441,
+    "supplier_seat_as_origin": 60.0,
+    "invoices_only": 60.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.122,
+   "files": 6,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [
+    "over_threshold"
+   ],
+   "certificates_eur": 15706.13470546384,
+   "lines": [
+    {
+     "invoice": "MX-2026-0076",
+     "cn": "7608 20 81",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 8146.519,
+     "got_origin": "MX",
+     "got_cn": "7608 20 81"
+    },
+    {
+     "invoice": "BR-2026-0077",
+     "cn": "7308 90 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 15167.0,
+     "got_origin": "BR",
+     "got_cn": "7308 90 98"
+    },
+    {
+     "invoice": "BR-2026-0077",
+     "cn": "7615 10 80",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 3566.0,
+     "got_origin": "BR",
+     "got_cn": "7615 10 80"
+    },
+    {
+     "invoice": "IN-2026-0078",
+     "cn": "7604 29 90",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 12974.5,
+     "got_origin": "IN",
+     "got_cn": "7604 29 90"
+    },
+    {
+     "invoice": "IN-2026-0078",
+     "cn": "8544 49 93",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 4870.1,
+     "got_origin": "IN",
+     "got_cn": "8544 49 93"
+    },
+    {
+     "invoice": "VN-2026-0079",
+     "cn": "7210 49 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 13120.3,
+     "got_origin": "VN",
+     "got_cn": "7210 49 00"
+    },
+    {
+     "invoice": "XK-2026-0080",
+     "cn": "7219 33 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 10591.9,
+     "got_origin": "XK",
+     "got_cn": "7219 33 10"
+    },
+    {
+     "invoice": "SI-2026-0081",
+     "cn": "7208 51 20",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 11978.1,
+     "got_origin": "SI",
+     "got_cn": "7208 51 20"
+    }
+   ]
+  },
+  {
+   "id": "R13",
+   "profile": "Zufälliger Importeur, Ziel 70 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "70 t aus Drittstaaten",
+   "truth_t": 70.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": true,
+   "site_t": 70.0,
+   "site_planned_t": 0.0,
+   "site_obliged": true,
+   "site_status": "over",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 97.01010000000001,
+    "supplier_seat_as_origin": 70.0,
+    "invoices_only": 70.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.1,
+   "files": 4,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [
+    "over_threshold"
+   ],
+   "certificates_eur": 8787.05228112368,
+   "lines": [
+    {
+     "invoice": "TH-2026-0082",
+     "cn": "7306 30 77",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 32434.9,
+     "got_origin": "TH",
+     "got_cn": "7306 30 77"
+    },
+    {
+     "invoice": "TH-2026-0082",
+     "cn": "7323 93 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 3424.1,
+     "got_origin": "TH",
+     "got_cn": "7323 93 10"
+    },
+    {
+     "invoice": "RS-2026-0083",
+     "cn": "7326 90 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 11812.906,
+     "got_origin": "RS",
+     "got_cn": "7326 90 98"
+    },
+    {
+     "invoice": "RS-2026-0083",
+     "cn": "7202 21 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 630.947,
+     "got_origin": "RS",
+     "got_cn": "7202 21 00"
+    },
+    {
+     "invoice": "MX-2026-0084",
+     "cn": "7601 10 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 25752.0,
+     "got_origin": "MX",
+     "got_cn": "7601 10 00"
+    },
+    {
+     "invoice": "MX-2026-0084",
+     "cn": "7615 10 80",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 3088.5,
+     "got_origin": "MX",
+     "got_cn": "7615 10 80"
+    },
+    {
+     "invoice": "CZ-2026-0085",
+     "cn": "7610 90 90",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 19866.5,
+     "got_origin": "CZ",
+     "got_cn": "7610 90 90"
+    }
+   ]
+  },
+  {
+   "id": "R14",
+   "profile": "Zufälliger Importeur, Ziel 85 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "85 t aus Drittstaaten",
+   "truth_t": 85.0,
+   "truth_planned_t": 10.976,
+   "truth_obliged": true,
+   "site_t": 85.0,
+   "site_planned_t": 10.976,
+   "site_obliged": true,
+   "site_status": "over",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 112.71379999999999,
+    "supplier_seat_as_origin": 95.9763,
+    "invoices_only": 85.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.095,
+   "files": 5,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [
+    "over_threshold"
+   ],
+   "certificates_eur": 19947.72987078784,
+   "lines": [
+    {
+     "invoice": "MX-2026-0086",
+     "cn": "7318 15 88",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 36202.7,
+     "got_origin": "MX",
+     "got_cn": "7318 15 88"
+    },
+    {
+     "invoice": "BA-2026-0087",
+     "cn": "7208 51 20",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 31272.6,
+     "got_origin": "BA",
+     "got_cn": "7208 51 20"
+    },
+    {
+     "invoice": "UA-2026-0088",
+     "cn": "7219 33 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 17524.541,
+     "got_origin": "UA",
+     "got_cn": "7219 33 10"
+    },
+    {
+     "invoice": "CH-2026-0089",
+     "cn": "7606 12 99",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 16737.5,
+     "got_origin": "CH",
+     "got_cn": "7606 12 99"
+    },
+    {
+     "invoice": "MY-2026-0090",
+     "cn": "7213 91 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": null,
+     "got_kg": 10976.3,
+     "got_origin": "MY",
+     "got_cn": "7213 91 10"
+    }
+   ]
+  },
+  {
+   "id": "R15",
+   "profile": "Zufälliger Importeur, Ziel 120 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "120 t aus Drittstaaten",
+   "truth_t": 120.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": true,
+   "site_t": 120.0,
+   "site_planned_t": 0.0,
+   "site_obliged": true,
+   "site_status": "over",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 147.1838,
+    "supplier_seat_as_origin": 120.0,
+    "invoices_only": 120.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.113,
+   "files": 6,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [
+    "over_threshold"
+   ],
+   "certificates_eur": 29437.793875752,
+   "lines": [
+    {
+     "invoice": "VN-2026-0091",
+     "cn": "7306 30 77",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 13645.8,
+     "got_origin": "VN",
+     "got_cn": "7306 30 77"
+    },
+    {
+     "invoice": "VN-2026-0091",
+     "cn": "7602 00 90",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 3802.9,
+     "got_origin": "VN",
+     "got_cn": "7602 00 90"
+    },
+    {
+     "invoice": "XK-2026-0092",
+     "cn": "7318 15 88",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 25073.9,
+     "got_origin": "XK",
+     "got_cn": "7318 15 88"
+    },
+    {
+     "invoice": "MY-2026-0093",
+     "cn": "7610 90 90",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 37221.1,
+     "got_origin": "MY",
+     "got_cn": "7610 90 90"
+    },
+    {
+     "invoice": "AZ-2026-0094",
+     "cn": "7308 90 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 24711.0,
+     "got_origin": "AZ",
+     "got_cn": "7308 90 98"
+    },
+    {
+     "invoice": "EG-2026-0095",
+     "cn": "7601 10 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 19348.6,
+     "got_origin": "EG",
+     "got_cn": "7601 10 00"
+    },
+    {
+     "invoice": "EG-2026-0095",
+     "cn": "7602 00 90",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 2482.9,
+     "got_origin": "EG",
+     "got_cn": "7602 00 90"
+    },
+    {
+     "invoice": "ES-2026-0096",
+     "cn": "7616 99 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 20898.0,
+     "got_origin": "ES",
+     "got_cn": "7616 99 10"
+    }
+   ]
+  },
+  {
+   "id": "R16",
+   "profile": "Zufälliger Importeur, Ziel 180 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "180 t aus Drittstaaten",
+   "truth_t": 180.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": true,
+   "site_t": 180.0,
+   "site_planned_t": 0.0,
+   "site_obliged": true,
+   "site_status": "over",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 210.4845,
+    "supplier_seat_as_origin": 180.0,
+    "invoices_only": 180.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.142,
+   "files": 6,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [
+    "over_threshold"
+   ],
+   "certificates_eur": 46558.294910328,
+   "lines": [
+    {
+     "invoice": "MX-2026-0097",
+     "cn": "7318 15 88",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 15619.2,
+     "got_origin": "MX",
+     "got_cn": "7318 15 88"
+    },
+    {
+     "invoice": "MX-2026-0097",
+     "cn": "8481 80 85",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 2771.5,
+     "got_origin": "MX",
+     "got_cn": "8481 80 85"
+    },
+    {
+     "invoice": "IN-2026-0098",
+     "cn": "7306 30 77",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 15928.7,
+     "got_origin": "IN",
+     "got_cn": "7306 30 77"
+    },
+    {
+     "invoice": "IN-2026-0098",
+     "cn": "8544 49 93",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 5986.7,
+     "got_origin": "IN",
+     "got_cn": "8544 49 93"
+    },
+    {
+     "invoice": "UA-2026-0099",
+     "cn": "7213 91 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 53101.2,
+     "got_origin": "UA",
+     "got_cn": "7213 91 10"
+    },
+    {
+     "invoice": "EG-2026-0100",
+     "cn": "7304 19 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 56011.2,
+     "got_origin": "EG",
+     "got_cn": "7304 19 10"
+    },
+    {
+     "invoice": "BR-2026-0101",
+     "cn": "7202 11 20",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 39339.7,
+     "got_origin": "BR",
+     "got_cn": "7202 11 20"
+    },
+    {
+     "invoice": "BR-2026-0101",
+     "cn": "7312 10 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 1667.7,
+     "got_origin": "BR",
+     "got_cn": "7312 10 98"
+    },
+    {
+     "invoice": "SK-2026-0102",
+     "cn": "7606 12 99",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 28816.8,
+     "got_origin": "SK",
+     "got_cn": "7606 12 99"
+    }
+   ]
+  },
+  {
+   "id": "R17",
+   "profile": "Zufälliger Importeur, Ziel 26 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "26 t aus Drittstaaten",
+   "truth_t": 26.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 26.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 31.2424,
+    "supplier_seat_as_origin": 26.0,
+    "invoices_only": 26.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.041,
+   "files": 2,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 8421.7011930256,
+   "lines": [
+    {
+     "invoice": "BA-2026-0103",
+     "cn": "7608 20 81",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 15259.7,
+     "got_origin": "BA",
+     "got_cn": "7608 20 81"
+    },
+    {
+     "invoice": "BA-2026-0103",
+     "cn": "7323 93 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 5242.4,
+     "got_origin": "BA",
+     "got_cn": "7323 93 10"
+    },
+    {
+     "invoice": "RS-2026-0104",
+     "cn": "7606 12 99",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 10740.16,
+     "got_origin": "RS",
+     "got_cn": "7606 12 99"
+    }
+   ]
+  },
+  {
+   "id": "R18",
+   "profile": "Zufälliger Importeur, Ziel 44 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "44 t aus Drittstaaten",
+   "truth_t": 44.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 44.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "near",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 54.7345,
+    "supplier_seat_as_origin": 44.0,
+    "invoices_only": 44.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": false,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.062,
+   "files": 3,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 12617.648405472,
+   "lines": [
+    {
+     "invoice": "VN-2026-0105",
+     "cn": "7216 33 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 16423.4,
+     "got_origin": "VN",
+     "got_cn": "7216 33 10"
+    },
+    {
+     "invoice": "CN-2026-0106",
+     "cn": "7606 12 99",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 27576.6,
+     "got_origin": "CN",
+     "got_cn": "7606 12 99"
+    },
+    {
+     "invoice": "IT-2026-0107",
+     "cn": "7616 99 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 10734.5,
+     "got_origin": "IT",
+     "got_cn": "7616 99 10"
+    }
+   ]
+  },
+  {
+   "id": "R19",
+   "profile": "Zufälliger Importeur, Ziel 51 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "51 t aus Drittstaaten",
+   "truth_t": 51.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": true,
+   "site_t": 51.0,
+   "site_planned_t": 0.0,
+   "site_obliged": true,
+   "site_status": "over",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 52.1235,
+    "supplier_seat_as_origin": 51.0,
+    "invoices_only": 51.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.081,
+   "files": 4,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [
+    "over_threshold"
+   ],
+   "certificates_eur": 15583.630311384,
+   "lines": [
+    {
+     "invoice": "KR-2026-0108",
+     "cn": "7304 19 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 10182.1,
+     "got_origin": "KR",
+     "got_cn": "7304 19 10"
+    },
+    {
+     "invoice": "KZ-2026-0109",
+     "cn": "7608 20 81",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 9547.6,
+     "got_origin": "KZ",
+     "got_cn": "7608 20 81"
+    },
+    {
+     "invoice": "KR-2026-0110",
+     "cn": "7202 11 20",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 14654.2,
+     "got_origin": "KR",
+     "got_cn": "7202 11 20"
+    },
+    {
+     "invoice": "KR-2026-0110",
+     "cn": "7325 99 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 1123.5,
+     "got_origin": "KR",
+     "got_cn": "7325 99 10"
+    },
+    {
+     "invoice": "IN-2026-0111",
+     "cn": "7219 33 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 16616.1,
+     "got_origin": "IN",
+     "got_cn": "7219 33 10"
+    },
+    {
+     "invoice": "IN-2026-0111",
+     "cn": "3926 90 97",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 1327.7,
+     "got_origin": "IN",
+     "got_cn": "3926 90 97"
+    }
+   ]
+  },
+  {
+   "id": "R20",
+   "profile": "Zufälliger Importeur, Ziel 95 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "95 t aus Drittstaaten",
+   "truth_t": 95.0,
+   "truth_planned_t": 4.081,
+   "truth_obliged": true,
+   "site_t": 95.0,
+   "site_planned_t": 4.081,
+   "site_obliged": true,
+   "site_status": "over",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 99.08079999999998,
+    "supplier_seat_as_origin": 99.08079999999998,
+    "invoices_only": 94.9999
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.092,
+   "files": 4,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [
+    "over_threshold"
+   ],
+   "certificates_eur": 17450.78807637504,
+   "lines": [
+    {
+     "invoice": "UA-2026-0112",
+     "cn": "7216 33 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 28944.6,
+     "got_origin": "UA",
+     "got_cn": "7216 33 10"
+    },
+    {
+     "invoice": "UA-2026-0112",
+     "cn": "3926 90 97",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 4608.4,
+     "got_origin": "UA",
+     "got_cn": "3926 90 97"
+    },
+    {
+     "invoice": "TH-2026-0113",
+     "cn": "7214 20 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 30769.6,
+     "got_origin": "TH",
+     "got_cn": "7214 20 00"
+    },
+    {
+     "invoice": "KR-2026-0114",
+     "cn": "7210 49 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 35285.858,
+     "got_origin": "KR",
+     "got_cn": "7210 49 00"
+    },
+    {
+     "invoice": "BA-2026-0115",
+     "cn": "7214 20 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": null,
+     "got_kg": 4080.9,
+     "got_origin": "BA",
+     "got_cn": "7214 20 00"
+    }
+   ]
+  },
+  {
+   "id": "R21",
+   "profile": "Zufälliger Importeur, Ziel 12 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "12 t aus Drittstaaten",
+   "truth_t": 12.0,
+   "truth_planned_t": 13.643,
+   "truth_obliged": false,
+   "site_t": 12.0,
+   "site_planned_t": 13.643,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 29.413400000000003,
+    "supplier_seat_as_origin": 25.6432,
+    "invoices_only": 12.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.048,
+   "files": 3,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 2352.100351216,
+   "lines": [
+    {
+     "invoice": "VN-2026-0116",
+     "cn": "7308 90 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 7373.2,
+     "got_origin": "VN",
+     "got_cn": "7308 90 98"
+    },
+    {
+     "invoice": "VN-2026-0116",
+     "cn": "7602 00 90",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 3770.2,
+     "got_origin": "VN",
+     "got_cn": "7602 00 90"
+    },
+    {
+     "invoice": "MA-2026-0117",
+     "cn": "7606 12 99",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 4627.0,
+     "got_origin": "MA",
+     "got_cn": "7606 12 99"
+    },
+    {
+     "invoice": "MA-2026-0118",
+     "cn": "7208 51 20",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": null,
+     "got_kg": 13643.2,
+     "got_origin": "MA",
+     "got_cn": "7208 51 20"
+    }
+   ]
+  },
+  {
+   "id": "R22",
+   "profile": "Zufälliger Importeur, Ziel 38 t",
+   "traps": [
+    "random_mix"
+   ],
+   "note": "38 t aus Drittstaaten",
+   "truth_t": 38.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 38.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 55.2125,
+    "supplier_seat_as_origin": 38.0,
+    "invoices_only": 38.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": false,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.107,
+   "files": 6,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 8510.091586248,
+   "lines": [
+    {
+     "invoice": "EG-2026-0119",
+     "cn": "7216 33 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 3682.0,
+     "got_origin": "EG",
+     "got_cn": "7216 33 10"
+    },
+    {
+     "invoice": "EG-2026-0119",
+     "cn": "8302 10 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 1813.9,
+     "got_origin": "EG",
+     "got_cn": "8302 10 00"
+    },
+    {
+     "invoice": "RS-2026-0120",
+     "cn": "7604 29 90",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 9154.4,
+     "got_origin": "RS",
+     "got_cn": "7604 29 90"
+    },
+    {
+     "invoice": "TH-2026-0121",
+     "cn": "7214 20 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 6427.0,
+     "got_origin": "TH",
+     "got_cn": "7214 20 00"
+    },
+    {
+     "invoice": "AZ-2026-0122",
+     "cn": "7202 11 20",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 9732.0,
+     "got_origin": "AZ",
+     "got_cn": "7202 11 20"
+    },
+    {
+     "invoice": "IN-2026-0123",
+     "cn": "7213 91 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 9004.5,
+     "got_origin": "IN",
+     "got_cn": "7213 91 10"
+    },
+    {
+     "invoice": "IN-2026-0123",
+     "cn": "7323 93 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 3809.0,
+     "got_origin": "IN",
+     "got_cn": "7323 93 10"
+    },
+    {
+     "invoice": "LI-2026-0124",
+     "cn": "7601 10 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 13403.5,
+     "got_origin": "LI",
+     "got_cn": "7601 10 00"
+    }
+   ]
+  },
+  {
+   "id": "T01_eu_supplier_only",
+   "profile": "Bezieht Stahl nur aus Deutschland und Italien",
+   "traps": [
+    "eu_origin"
+   ],
+   "note": "65 t Stahl, aber alles EU-Ursprung -> kein CBAM",
+   "truth_t": 0.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 0.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 65.0,
+    "supplier_seat_as_origin": 0.0,
+    "invoices_only": 0.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": false,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.031,
+   "files": 2,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 0,
+   "lines": [
+    {
+     "invoice": "DE-2026-0001",
+     "cn": "7210 49 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 22000.0,
+     "got_origin": "DE",
+     "got_cn": "7210 49 00"
+    },
+    {
+     "invoice": "DE-2026-0001",
+     "cn": "7308 90 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 18000.0,
+     "got_origin": "DE",
+     "got_cn": "7308 90 98"
+    },
+    {
+     "invoice": "IT-2026-0002",
+     "cn": "7304 19 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 25000.0,
+     "got_origin": "IT",
+     "got_cn": "7304 19 10"
+    }
+   ]
+  },
+  {
+   "id": "T02_cn_via_german_trader",
+   "profile": "Chinesischer Stahl über deutschen Händler",
+   "traps": [
+    "trader_seat_eu"
+   ],
+   "note": "Händler sitzt in DE, Ursprung CN -> CBAM, 57 t",
+   "truth_t": 57.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": true,
+   "site_t": 57.0,
+   "site_planned_t": 0.0,
+   "site_obliged": true,
+   "site_status": "over",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 57.0,
+    "supplier_seat_as_origin": 0.0,
+    "invoices_only": 57.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": false,
+    "invoices_only": true
+   },
+   "seconds": 0.038,
+   "files": 2,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 15,
+   "risk_overall": [
+    "over_threshold"
+   ],
+   "certificates_eur": 15639.170399999999,
+   "lines": [
+    {
+     "invoice": "DE-2026-0003",
+     "cn": "7214 20 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 31000.0,
+     "got_origin": "CN",
+     "got_cn": "7214 20 00"
+    },
+    {
+     "invoice": "DE-2026-0004",
+     "cn": "7208 51 20",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 26000.0,
+     "got_origin": "CN",
+     "got_cn": "7208 51 20"
+    }
+   ]
+  },
+  {
+   "id": "T03_swiss_norway_origin",
+   "profile": "Alu aus Norwegen und Schweiz",
+   "traps": [
+    "annex_iii"
+   ],
+   "note": "58 t Alu, Anhang III -> kein CBAM",
+   "truth_t": 0.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 0.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 58.0,
+    "supplier_seat_as_origin": 0.0,
+    "invoices_only": 0.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": false,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.041,
+   "files": 2,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 0,
+   "lines": [
+    {
+     "invoice": "NO-2026-0005",
+     "cn": "7606 12 99",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 30000.0,
+     "got_origin": "NO",
+     "got_cn": "7606 12 99"
+    },
+    {
+     "invoice": "CH-2026-0006",
+     "cn": "7601 10 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 28000.0,
+     "got_origin": "CH",
+     "got_cn": "7601 10 00"
+    }
+   ]
+  },
+  {
+   "id": "T04_scrap_and_exclusions",
+   "profile": "Schrott, Ferrosilicium, Nägel aus der Ukraine",
+   "traps": [
+    "annex_exclusions"
+   ],
+   "note": "nur 9 t echte CBAM-Ware",
+   "truth_t": 9.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 9.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 66.0,
+    "supplier_seat_as_origin": 9.0,
+    "invoices_only": 9.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": false,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.041,
+   "files": 2,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 2115.9532799999997,
+   "lines": [
+    {
+     "invoice": "UA-2026-0007",
+     "cn": "7204 41 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 30000.0,
+     "got_origin": "UA",
+     "got_cn": "7204 41 10"
+    },
+    {
+     "invoice": "UA-2026-0007",
+     "cn": "7317 00 80",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 15000.0,
+     "got_origin": "UA",
+     "got_cn": "7317 00 80"
+    },
+    {
+     "invoice": "UA-2026-0008",
+     "cn": "7304 19 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 9000.0,
+     "got_origin": "UA",
+     "got_cn": "7304 19 10"
+    },
+    {
+     "invoice": "UA-2026-0008",
+     "cn": "7615 10 80",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 12000.0,
+     "got_origin": "UA",
+     "got_cn": "7615 10 80"
+    }
+   ]
+  },
+  {
+   "id": "T05_order_crosses",
+   "profile": "41 t gebucht, Auftrag über 12 t offen",
+   "traps": [
+    "order_crosses"
+   ],
+   "note": "Rechnungen 41 t, mit Auftrag 53 t",
+   "truth_t": 41.0,
+   "truth_planned_t": 12.0,
+   "truth_obliged": true,
+   "site_t": 41.0,
+   "site_planned_t": 12.0,
+   "site_obliged": true,
+   "site_status": "near",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 53.0,
+    "supplier_seat_as_origin": 53.0,
+    "invoices_only": 41.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": false
+   },
+   "seconds": 0.052,
+   "files": 3,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [
+    "order_crosses"
+   ],
+   "certificates_eur": 16382.52816,
+   "lines": [
+    {
+     "invoice": "TR-2026-0009",
+     "cn": "7308 90 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 20000.0,
+     "got_origin": "TR",
+     "got_cn": "7308 90 98"
+    },
+    {
+     "invoice": "TR-2026-0009",
+     "cn": "7214 20 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 6000.0,
+     "got_origin": "TR",
+     "got_cn": "7214 20 00"
+    },
+    {
+     "invoice": "CN-2026-0010",
+     "cn": "7608 20 81",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 15000.0,
+     "got_origin": "CN",
+     "got_cn": "7608 20 81"
+    },
+    {
+     "invoice": "CN-2026-0011",
+     "cn": "7616 99 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": null,
+     "got_kg": 12000.0,
+     "got_origin": "CN",
+     "got_cn": "7616 99 10"
+    }
+   ]
+  },
+  {
+   "id": "T06_exactly_50",
+   "profile": "Genau 50,0 t",
+   "traps": [
+    "boundary_50"
+   ],
+   "note": "50,0 t = nicht über 50 t -> befreit",
+   "truth_t": 50.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 50.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "near",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 50.0,
+    "supplier_seat_as_origin": 50.0,
+    "invoices_only": 50.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.031,
+   "files": 2,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 20068.025999999998,
+   "lines": [
+    {
+     "invoice": "IN-2026-0012",
+     "cn": "7304 19 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 25000.0,
+     "got_origin": "IN",
+     "got_cn": "7304 19 10"
+    },
+    {
+     "invoice": "IN-2026-0013",
+     "cn": "7326 90 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 25000.0,
+     "got_origin": "IN",
+     "got_cn": "7326 90 98"
+    }
+   ]
+  },
+  {
+   "id": "T07_just_over_50",
+   "profile": "50,1 t",
+   "traps": [
+    "boundary_50"
+   ],
+   "note": "50,1 t -> pflichtig",
+   "truth_t": 50.1,
+   "truth_planned_t": 0.0,
+   "truth_obliged": true,
+   "site_t": 50.1,
+   "site_planned_t": 0.0,
+   "site_obliged": true,
+   "site_status": "over",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 50.1,
+    "supplier_seat_as_origin": 50.1,
+    "invoices_only": 50.1
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.039,
+   "files": 2,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [
+    "over_threshold"
+   ],
+   "certificates_eur": 20008.867032,
+   "lines": [
+    {
+     "invoice": "IN-2026-0014",
+     "cn": "7216 33 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 25000.0,
+     "got_origin": "IN",
+     "got_cn": "7216 33 10"
+    },
+    {
+     "invoice": "IN-2026-0015",
+     "cn": "7326 90 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 25100.0,
+     "got_origin": "IN",
+     "got_cn": "7326 90 98"
+    }
+   ]
+  },
+  {
+   "id": "T08_previous_year",
+   "profile": "Rechnungen aus 2025 und 2026",
+   "traps": [
+    "other_year"
+   ],
+   "note": "nur 30 t in 2026",
+   "truth_t": 30.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 30.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 30.0,
+    "supplier_seat_as_origin": 30.0,
+    "invoices_only": 30.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.029,
+   "files": 2,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 4198.3656,
+   "lines": [
+    {
+     "invoice": "TR-2025-0016",
+     "cn": "7202 11 20",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 40000.0,
+     "got_origin": "TR",
+     "got_cn": "7202 11 20"
+    },
+    {
+     "invoice": "TR-2026-0017",
+     "cn": "7202 11 20",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 30000.0,
+     "got_origin": "TR",
+     "got_cn": "7202 11 20"
+    }
+   ]
+  },
+  {
+   "id": "T09_gross_vs_net",
+   "profile": "Rechnung mit Brutto- und Nettogewicht",
+   "traps": [
+    "gross_net"
+   ],
+   "note": "Netto 47,5 t (befreit), brutto 50,4 t (wäre pflichtig)",
+   "truth_t": 47.5,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 47.5,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "near",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 47.5,
+    "supplier_seat_as_origin": 47.5,
+    "invoices_only": 47.5
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.019,
+   "files": 1,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 8331.614000000001,
+   "lines": [
+    {
+     "invoice": "KR-2026-0018",
+     "cn": "7214 20 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 24000.0,
+     "got_origin": "KR",
+     "got_cn": "7214 20 00"
+    },
+    {
+     "invoice": "KR-2026-0018",
+     "cn": "7213 91 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 23500.0,
+     "got_origin": "KR",
+     "got_cn": "7213 91 10"
+    }
+   ]
+  },
+  {
+   "id": "T10_lbs_invoice",
+   "profile": "US-Lieferant, Gewicht in Pfund",
+   "traps": [
+    "lbs"
+   ],
+   "note": "27 t, angegeben in lbs",
+   "truth_t": 27.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 27.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 27.0,
+    "supplier_seat_as_origin": 27.0,
+    "invoices_only": 27.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.025,
+   "files": 1,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 3844.2712284115205,
+   "lines": [
+    {
+     "invoice": "US-2026-0019",
+     "cn": "7210 49 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 17999.906,
+     "got_origin": "US",
+     "got_cn": "7210 49 00"
+    },
+    {
+     "invoice": "US-2026-0019",
+     "cn": "7604 29 90",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 9000.18,
+     "got_origin": "US",
+     "got_cn": "7604 29 90"
+    }
+   ]
+  },
+  {
+   "id": "T11_tonnes_in_quantity",
+   "profile": "Gewicht nur als Menge in t",
+   "traps": [
+    "tonnes"
+   ],
+   "note": "54,75 t -> pflichtig",
+   "truth_t": 54.75,
+   "truth_planned_t": 0.0,
+   "truth_obliged": true,
+   "site_t": 54.75,
+   "site_planned_t": 0.0,
+   "site_obliged": true,
+   "site_status": "over",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 54.75,
+    "supplier_seat_as_origin": 54.75,
+    "invoices_only": 54.75
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.018,
+   "files": 1,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [
+    "over_threshold"
+   ],
+   "certificates_eur": 12353.78298,
+   "lines": [
+    {
+     "invoice": "BA-2026-0020",
+     "cn": "7208 51 20",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 33500.0,
+     "got_origin": "BA",
+     "got_cn": "7208 51 20"
+    },
+    {
+     "invoice": "BA-2026-0020",
+     "cn": "7318 15 88",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 21250.0,
+     "got_origin": "BA",
+     "got_cn": "7318 15 88"
+    }
+   ]
+  },
+  {
+   "id": "T12_missing_cn",
+   "profile": "Rechnung ohne Zolltarifnummern",
+   "traps": [
+    "missing_cn"
+   ],
+   "note": "14 t CBAM-Ware ohne KN-Code",
+   "truth_t": 14.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 0.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": false,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 14.0,
+    "supplier_seat_as_origin": 14.0,
+    "invoices_only": 14.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.023,
+   "files": 1,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 1,
+   "risk_max": 30,
+   "risk_overall": [],
+   "certificates_eur": 0,
+   "lines": [
+    {
+     "invoice": "VN-2026-0021",
+     "cn": "7214 20 00",
+     "found": true,
+     "cn_ok": null,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": null,
+     "got_kg": 14000.0,
+     "got_origin": "VN",
+     "got_cn": null
+    },
+    {
+     "invoice": "VN-2026-0021",
+     "cn": "3926 90 97",
+     "found": true,
+     "cn_ok": null,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": null,
+     "got_kg": 800.0,
+     "got_origin": "VN",
+     "got_cn": null
+    }
+   ]
+  },
+  {
+   "id": "T13_text_only",
+   "profile": "Rechnung ohne Tabelle (Fließtext)",
+   "traps": [
+    "text_layout"
+   ],
+   "note": "19 t",
+   "truth_t": 19.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 19.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 19.0,
+    "supplier_seat_as_origin": 19.0,
+    "invoices_only": 19.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.029,
+   "files": 1,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 5486.030000000001,
+   "lines": [
+    {
+     "invoice": "ZA-2026-0022",
+     "cn": "7308 90 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 12000.0,
+     "got_origin": "ZA",
+     "got_cn": "7308 90 98"
+    },
+    {
+     "invoice": "ZA-2026-0022",
+     "cn": "7604 29 90",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 7000.0,
+     "got_origin": "ZA",
+     "got_cn": "7604 29 90"
+    }
+   ]
+  },
+  {
+   "id": "T14_cement_fertiliser",
+   "profile": "Zement aus Ägypten, Dünger aus Marokko",
+   "traps": [
+    "other_sectors"
+   ],
+   "note": "Zement + Dünger zählen zur 50-t-Schwelle",
+   "truth_t": 38.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 38.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 47.0,
+    "supplier_seat_as_origin": 38.0,
+    "invoices_only": 38.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.043,
+   "files": 2,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 0,
+   "lines": [
+    {
+     "invoice": "EG-2026-0023",
+     "cn": "2523 29 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 38000.0,
+     "got_origin": "EG",
+     "got_cn": "2523 29 00"
+    },
+    {
+     "invoice": "MA-2026-0024",
+     "cn": "3105 60 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 9000.0,
+     "got_origin": "MA",
+     "got_cn": "3105 60 00"
+    }
+   ]
+  },
+  {
+   "id": "T15_duplicate_upload",
+   "profile": "Dieselbe Rechnung zweimal hochgeladen",
+   "traps": [
+    "duplicate"
+   ],
+   "note": "21 t, Datei doppelt hochgeladen",
+   "truth_t": 21.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 21.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 21.0,
+    "supplier_seat_as_origin": 21.0,
+    "invoices_only": 21.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.017,
+   "files": 2,
+   "errors": [],
+   "dupes_removed": 1,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [],
+   "certificates_eur": 8514.619680000002,
+   "lines": [
+    {
+     "invoice": "CN-2026-0025",
+     "cn": "7610 90 90",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 21000.0,
+     "got_origin": "CN",
+     "got_cn": "7610 90 90"
+    }
+   ]
+  },
+  {
+   "id": "T16_liechtenstein_trader_indian_origin",
+   "profile": "Liechtensteiner Händler, Ware aus Indien",
+   "traps": [
+    "trader_seat_annex_iii"
+   ],
+   "note": "Sitz LI, Ursprung IN -> CBAM, 55 t",
+   "truth_t": 55.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": true,
+   "site_t": 55.0,
+   "site_planned_t": 0.0,
+   "site_obliged": true,
+   "site_status": "over",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 55.0,
+    "supplier_seat_as_origin": 0.0,
+    "invoices_only": 55.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": false,
+    "invoices_only": true
+   },
+   "seconds": 0.029,
+   "files": 2,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 15,
+   "risk_overall": [
+    "over_threshold"
+   ],
+   "certificates_eur": 25526.812080000003,
+   "lines": [
+    {
+     "invoice": "LI-2026-0026",
+     "cn": "7219 33 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 28000.0,
+     "got_origin": "IN",
+     "got_cn": "7219 33 10"
+    },
+    {
+     "invoice": "LI-2026-0027",
+     "cn": "7214 20 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 27000.0,
+     "got_origin": "IN",
+     "got_cn": "7214 20 00"
+    }
+   ]
+  },
+  {
+   "id": "T17_csv_export",
+   "profile": "ERP-Export als CSV (Semikolon)",
+   "traps": [
+    "csv"
+   ],
+   "note": "30 t CBAM",
+   "truth_t": 30.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": false,
+   "site_t": 30.0,
+   "site_planned_t": 0.0,
+   "site_obliged": false,
+   "site_status": "exempt",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 35.0,
+    "supplier_seat_as_origin": 30.0,
+    "invoices_only": 30.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.002,
+   "files": 1,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 10,
+   "risk_overall": [],
+   "certificates_eur": 9385.35096,
+   "lines": [
+    {
+     "invoice": "TR-2026-0028",
+     "cn": "7326 90 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 17000.0,
+     "got_origin": "TR",
+     "got_cn": "7326 90 98"
+    },
+    {
+     "invoice": "TR-2026-0028",
+     "cn": "7325 99 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 5000.0,
+     "got_origin": "TR",
+     "got_cn": "7325 99 10"
+    },
+    {
+     "invoice": "CN-2026-0029",
+     "cn": "7604 29 90",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 13000.0,
+     "got_origin": "CN",
+     "got_cn": "7604 29 90"
+    }
+   ]
+  },
+  {
+   "id": "T18_kosovo_serbia_uk",
+   "profile": "Westbalkan und UK (keine EU)",
+   "traps": [
+    "non_eu_europe"
+   ],
+   "note": "53 t, alles CBAM",
+   "truth_t": 53.0,
+   "truth_planned_t": 0.0,
+   "truth_obliged": true,
+   "site_t": 53.0,
+   "site_planned_t": 0.0,
+   "site_obliged": true,
+   "site_status": "over",
+   "site_year": "2026",
+   "tonnes_ok": true,
+   "decision_ok": true,
+   "baseline_t": {
+    "all_metal_invoices": 53.0,
+    "supplier_seat_as_origin": 53.0,
+    "invoices_only": 53.0
+   },
+   "baseline_decision_ok": {
+    "all_metal_invoices": true,
+    "supplier_seat_as_origin": true,
+    "invoices_only": true
+   },
+   "seconds": 0.081,
+   "files": 3,
+   "errors": [],
+   "dupes_removed": 0,
+   "dropped_incomplete": 0,
+   "no_cn_cbam_hints": 0,
+   "risk_max": 0,
+   "risk_overall": [
+    "over_threshold"
+   ],
+   "certificates_eur": 14045.585439999999,
+   "lines": [
+    {
+     "invoice": "XK-2026-0030",
+     "cn": "7210 49 00",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 15000.0,
+     "got_origin": "XK",
+     "got_cn": "7210 49 00"
+    },
+    {
+     "invoice": "RS-2026-0031",
+     "cn": "7304 19 10",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 20000.0,
+     "got_origin": "RS",
+     "got_cn": "7304 19 10"
+    },
+    {
+     "invoice": "GB-2026-0032",
+     "cn": "7308 90 98",
+     "found": true,
+     "cn_ok": true,
+     "kg_ok": true,
+     "origin_ok": true,
+     "cbam_ok": true,
+     "got_kg": 18000.0,
+     "got_origin": "GB",
+     "got_cn": "7308 90 98"
+    }
+   ]
+  }
+ ]
+}
