@@ -1,7 +1,7 @@
 """Supplier letter (DE/EN) and PDF report. Pure text assembly; no figures are computed here."""
 
 import unicodedata
-from datetime import date
+from datetime import date, timedelta
 
 from fpdf import FPDF
 
@@ -47,17 +47,32 @@ LETTER = {
 }
 
 
+def _letter_mass(kg, lang):
+    v = f"{kg / 1000:g}"
+    return v.replace(".", ",") if lang == "de" else v
+
+
+def _letter_date(value, lang):
+    try:
+        d = date.fromisoformat(str(value)[:10])
+    except ValueError:
+        return str(value)
+    return d.strftime("%d.%m.%Y") if lang == "de" else f"{d.day} {d.strftime('%B %Y')}"
+
+
 def supplier_letter(supplier, lines, importer, lang="de", deadline=None):
-    """Letter text asking one supplier for actual emission data on its CBAM goods."""
+    """Letter text asking one supplier for actual emission data on its CBAM goods.
+    Numbers and dates in the letter's language; reply deadline defaults to 30 days from today."""
     t = LETTER[lang]
+    deadline = deadline or _letter_date((date.today() + timedelta(days=30)).isoformat(), lang)
     goods = [l for l in lines if l.get("cbam") and l.get("supplier") == supplier]
-    rows = [f"- {l['description']} — KN/CN {l['cn']}, {l['net_mass_kg'] / 1000:g} t, {l['date']}"
+    rows = [f"- {l['description']} — KN/CN {l['cn']}, {_letter_mass(l['net_mass_kg'], lang)} t, {_letter_date(l['date'], lang)}"
             + (f", {l['invoice']}" if isinstance(l.get("invoice"), str) else "") for l in goods]
     return "\n".join([
         f"{t['subject']}", "", f"An/To: {supplier}", f"Von/From: {importer}", "",
         t["greeting"], "", t["intro"], "", t["goods"], *rows, "", t["ask"],
         *[f"- {i}" for i in t["items"]], "", t["template"], "",
-        t["deadline"].format(deadline=deadline or "—"), "", t["closing"], importer,
+        t["deadline"].format(deadline=deadline), "", t["closing"], importer,
     ])
 
 

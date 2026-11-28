@@ -18,12 +18,14 @@ COST = {"lines": [{"description": "Schrauben", "formula": "2.6 t x 5.973 tCO2e/t
 
 def test_letter_lists_only_cbam_goods_of_that_supplier():
     text = supplier_letter("Anadolu Çelik A.Ş.", LINES, "Metallbau Gruber GmbH", "de", "15.01.2027")
-    assert "7318 15 88" in text and "2.6 t" in text and "EXP-1" in text
+    assert "7318 15 88" in text and "2,6 t" in text and "12.02.2026" in text and "EXP-1" in text
     assert "8481" not in text and "15.01.2027" in text and "Sehr geehrte" in text
 
 
 def test_letter_english():
-    assert "Dear Sir or Madam" in supplier_letter("Anadolu Çelik A.Ş.", LINES, "Gruber", "en")
+    text = supplier_letter("Anadolu Çelik A.Ş.", LINES, "Gruber", "en")
+    assert "Dear Sir or Madam" in text and "2.6 t" in text and "12 February 2026" in text
+    assert "by —" not in text  # a default reply deadline is filled in
 
 
 def test_report_is_pdf_with_non_latin_names():
