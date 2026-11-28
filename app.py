@@ -446,6 +446,27 @@ if page == "home":
         footer()
     st.stop()
 
+# What the user needs to understand before anything else: the rule in three facts
+section(_("Vorab"), _("CBAM in 30 Sekunden"))
+st.markdown("<div class='law'>" + "".join(
+    f"<div class='law-card'><div class='law-n'>{n_}</div><b>{t_}</b><span>{d_}</span></div>" for n_, t_, d_ in (
+        ("50 t", _("pro Jahr befreit"),
+         _("Stahl, Aluminium, Zement und Dünger aus Nicht-EU-Ländern zählen zusammen. Bis 50 t netto im Kalenderjahr sind Sie befreit.")),
+        (_("Ursprung"), _("zählt, nicht der Lieferant"),
+         _("Entscheidend ist, wo die Ware hergestellt wurde. Ware aus der EU, der Schweiz oder Norwegen zählt nicht — chinesischer Stahl vom deutschen Händler schon.")),
+        ("€ 300–500", _("je t CO₂ ohne Zulassung"),
+         _("Wer über 50 t kommt, braucht vorher die Zulassung beim AnEH. Sonst gilt die Strafe für alle Importe des ganzen Jahres.")))) +
+    "</div>", unsafe_allow_html=True)
+st.caption(_("Zertifikate für 2026 werden ab Februar 2027 gekauft, die erste Erklärung ist bis 30.09.2027 fällig. Quelle: VO (EU) 2023/956, 2025/2083."))
+st.markdown("""<style>
+.law { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: .4rem; }
+@media (max-width: 640px) { .law { grid-template-columns: 1fr; } }
+.law-card { background: #FFFFFF; border: 1px solid #E6E7EA; border-radius: 6px; padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .35rem; }
+.law-n { font-size: 1.9rem; font-weight: 700; color: #3E6AE1; line-height: 1.1; }
+.law-card b { color: #171A20; }
+.law-card span { color: #5C5E62; font-size: .92rem; line-height: 1.45; }
+</style>""", unsafe_allow_html=True)
+
 section(_("Schritt 1"), _("Ihre Einkäufe"))
 
 if annex is None:
@@ -842,8 +863,8 @@ st.markdown(f"<div class='risk-sum'><b>{_('Risiko-Check')}:</b> "
 
 # Step 3: details and actions
 section(_("Schritt 3"), _("Was jetzt?"))
-t_act, t_risk, t_goods, t_cost, t_what, t_ask = st.tabs([_("Nächste Schritte"), _("Risiko-Check"), _("Waren"), _("Kosten"),
-                                                         _("Was wäre wenn"), _("Fragen")])
+t_act, t_risk, t_goods, t_cost, t_what = st.tabs([_("Nächste Schritte"), _("Risiko-Check"), _("Waren"), _("Kosten"),
+                                                 _("Was wäre wenn")])
 
 with t_risk:
     st.markdown(_("Prüft jede Rechnung auf Lücken und Widersprüche, die später bei Zoll oder CBAM Ärger machen. "
@@ -1006,25 +1027,43 @@ with t_what:
             else:
                 st.info(_("Für diesen KN-Code gibt es in unseren Daten keinen Standardwert."))
 
-with t_ask:
+@st.dialog(_("Fragen an CBAM Helper"), width="large")
+def chat_dialog():
     api_key = gemini_key()
-    if not api_key:
-        st.caption(_("KI-Assistent aus (kein GEMINI_API_KEY) — Sie erhalten eine feste Zusammenfassung."))
+    st.caption(_("Der Assistent kennt Ihre Rechnungen und rechnet mit denselben geprüften Werkzeugen wie die Seite.")
+               if api_key else _("KI-Assistent aus (kein GEMINI_API_KEY) — Sie erhalten eine feste Zusammenfassung."))
+    history = st.session_state.setdefault("chat", [])  # every click reruns the script; keep the answers
+    examples = [_("Muss ich die Zulassung beantragen?"), _("Warum zählen die Messing-Kugelhähne nicht?"),
+                _("Was passiert, wenn ich im Herbst noch 20 t Profile kaufe?")]
+    picked = None
+    if not history:
+        cols = st.columns(len(examples))
+        for c, ex in zip(cols, examples):
+            if c.button(ex, key=f"ex_{ex}", width="stretch"):
+                picked = ex
     with st.form("ask", clear_on_submit=True):
         question = st.text_input(_("Ihre Frage"), placeholder=_("z. B. Was passiert, wenn ich im Herbst noch 20 t Profile kaufe?"))
-        sent = st.form_submit_button(_("Fragen"))
-    history = st.session_state.setdefault("chat", [])  # every click reruns the script; keep the answers
-    if sent and question:
+        sent = st.form_submit_button(_("Fragen"), type="primary")
+    question = picked or (question if sent else None)
+    if question:
         ctx = {"lines": records, "year": int(year), "values": default_values, "prices": prices}
         with st.spinner(_("CBAM Helper rechnet …")):
             text, calls = answer(question, ctx, api_key=api_key,
                                  language={"de": "Deutsch", "en": "Englisch"}[L])
         history.append((question, text, calls))
-    for question, text, calls in reversed(history):
-        st.chat_message("user").write(question)
+    for q, text, calls in reversed(history):
+        st.chat_message("user").write(q)
         st.chat_message("assistant").write(text)
         for call in calls:
             with st.expander(f"{_('Werkzeug')}: {call['name']}({call['args'] or ''})"):
                 st.json(call["result"])
+
+
+st.markdown("""<style>
+.st-key-chat_fab { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 999; width: auto !important; }
+.st-key-chat_fab button { border-radius: 999px; padding: .9rem 1.5rem; font-size: 1.05rem; font-weight: 600; box-shadow: 0 10px 28px rgba(23,26,32,.22); }
+</style>""", unsafe_allow_html=True)
+if st.button(_("💬 Frage stellen"), key="chat_fab", type="primary"):
+    chat_dialog()
 
 footer()

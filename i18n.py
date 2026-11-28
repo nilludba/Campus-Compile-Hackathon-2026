@@ -476,6 +476,31 @@ T.update({  # CN suggestions added after the field test (eval/)
 })
 
 
+T.update({  # law explainer + chat dialog
+    'Vorab': {'en': 'First'},
+    'CBAM in 30 Sekunden': {'en': 'CBAM in 30 seconds'},
+    'pro Jahr befreit': {'en': 'a year are exempt'},
+    'Stahl, Aluminium, Zement und Dünger aus Nicht-EU-Ländern zählen zusammen. Bis 50 t netto im Kalenderjahr sind Sie befreit.':
+        {'en': 'Steel, aluminium, cement and fertiliser from non-EU countries add up. Up to 50 t net per calendar year you are exempt.'},
+    'Ursprung': {'en': 'Origin'},
+    'zählt, nicht der Lieferant': {'en': 'counts, not the supplier'},
+    'Entscheidend ist, wo die Ware hergestellt wurde. Ware aus der EU, der Schweiz oder Norwegen zählt nicht — chinesischer Stahl vom deutschen Händler schon.':
+        {'en': 'What matters is where the goods were made. Goods from the EU, Switzerland or Norway do not count — Chinese steel from a German trader does.'},
+    'je t CO₂ ohne Zulassung': {'en': 'per t CO₂ without authorisation'},
+    'Wer über 50 t kommt, braucht vorher die Zulassung beim AnEH. Sonst gilt die Strafe für alle Importe des ganzen Jahres.':
+        {'en': 'Whoever goes over 50 t needs the authorisation from the AnEH first. Otherwise the penalty applies to all imports of the whole year.'},
+    'Zertifikate für 2026 werden ab Februar 2027 gekauft, die erste Erklärung ist bis 30.09.2027 fällig. Quelle: VO (EU) 2023/956, 2025/2083.':
+        {'en': 'Certificates for 2026 are bought from February 2027; the first declaration is due by 30 Sep 2027. Source: Reg. (EU) 2023/956, 2025/2083.'},
+    'Fragen an CBAM Helper': {'en': 'Ask CBAM Helper'},
+    'Der Assistent kennt Ihre Rechnungen und rechnet mit denselben geprüften Werkzeugen wie die Seite.':
+        {'en': 'The assistant knows your invoices and calculates with the same tested tools as the page.'},
+    'Muss ich die Zulassung beantragen?': {'en': 'Do I need to apply for the authorisation?'},
+    'Warum zählen die Messing-Kugelhähne nicht?': {'en': "Why don't the brass ball valves count?"},
+    '💬 Frage stellen': {'en': '💬 Ask a question'},
+    'Was passiert, wenn ich im Herbst noch 20 t Profile kaufe?': {'en': 'What happens if I buy another 20 t of profiles in autumn?'},
+})
+
+
 def tr(text, lang, **kw):
     """Translate a German UI text and fill its {placeholders}."""
     s = T.get(text, {}).get(lang, text)
