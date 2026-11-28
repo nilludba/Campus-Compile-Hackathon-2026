@@ -16,6 +16,9 @@ True, single features exist (e.g. Apify “CBAM Report Helper” works on prepar
 **"What does the risk check find that a report doesn't?"**
 Problems *before* the declaration: a steel item without CN code, a weight missing, a Turkish seller with German origin (keep the proof of origin), a Swiss trader with Chinese steel (still CBAM), DDP (who is the declarant?), the same invoice uploaded twice. Each finding has fixed points, the score is their sum — the AI only rewords them.
 
+**"How fast and how reliable is it?"**
+Measured 28.11.: our parser read 19 of 19 test invoices (100 %), median 0.02 s per invoice; on the live site the result appears in under 10 s after upload. Six manual look-ups per invoice line (TARIC, Annex I, origin rule, EC table, quarter price, 50 t sum) become zero. We don't claim "x % faster than a human" — nobody has measured the manual time.
+
 **"What if the AI misreads a CN code?"**
 The extraction is rule-based (pdfplumber), not guessed; if a code is missing the app proposes one from the description, shows its confidence and the user confirms with one click. Everything after that is tested code.
 

@@ -68,6 +68,24 @@ cards3(s, 2.6, 2.6, [
 T(s, "Sources: European Commission, 20.10.2025 (Omnibus, Reg. (EU) 2025/2083); Art. 26(2a) Reg. (EU) 2023/956.", { x: M, y: 6.75, w: CW, h: 0.3, fontSize: 11, color: C.accent3 });
 s.addNotes("Ninety percent of importers are exempt. Nobody tells them when they stop being exempt. That is the gap.");
 
+// 2b market
+s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Problem" });
+head(s, "The gap", "9 in 10 importers are exempt — and nobody watches the line for them");
+s.addChart(pres.charts.DOUGHNUT, [{ name: "EU importers of CBAM goods", labels: ["Exempt (≤ 50 t)", "In scope (> 50 t)"], values: [182000, 20000] }],
+  { x: M, y: 2.3, w: 5.6, h: 4.2, holeSize: 62, chartColors: [HEX.accent2, HEX.accent1], showLegend: true, legendPos: "b",
+    legendFontSize: 14, showPercent: true, showValue: false, dataLabelColor: "FFFFFF", dataLabelFontSize: 16, dataLabelFontBold: true,
+    catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt", dataLabelFontFace: "+mn-lt", titleFontFace: "+mn-lt", legendFontFace: "+mn-lt", objectName: "doughnut exempt vs in scope" });
+[["≈ 182,000", "exempt importers, ≈ 90 % — only while they stay under 50 t", C.accent2],
+ ["≈ 20,000", "importers above 50 t who need the authorisation, ≈ 10 %", C.accent1],
+ ["99 %", "of embedded emissions stay covered — the small ones are exempt, not off the hook", C.text1]].forEach(([big, body, col], i) => {
+  const y = 2.45 + i * 1.35;
+  T(s, big, { x: 7.0, y, w: 5.5, h: 0.6, fontSize: 32, bold: true, fontFace: "Arial", color: col });
+  T(s, body, { x: 7.0, y: y + 0.62, w: 5.5, h: 0.6, fontSize: 15, color: C.accent3 });
+});
+T(s, "Source: European Commission, 20.10.2025 (Omnibus, Reg. (EU) 2025/2083): ~90 % of importers exempt, >99 % of emissions covered. 20,000 = remainder of ~200,000.",
+  { x: M, y: 6.75, w: CW, h: 0.3, fontSize: 11, color: C.accent3 });
+s.addNotes("Our users are the green slice: exempt today, but nobody counts their tonnes for them. One order can move them into the orange slice.");
+
 // 3 user
 pres.addSection({ title: "Tool" });
 s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Tool" });
@@ -106,6 +124,37 @@ s.addTable([
 T(s, "Computed by CBAM Helper on the demo invoices: EU default values incl. 2026 mark-up, certificate price of the import quarter.", { x: M, y: 6.75, w: CW, h: 0.3, fontSize: 11, color: C.accent3 });
 s.addNotes("Option A means planning the delivery date, not splitting shipments to dodge the threshold. That is ruled out by anti-avoidance rules, and the app says so.");
 
+// 5b decision chart
+s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Tool" });
+head(s, "What one order costs", "Ignoring 12 tonnes can cost up to 6× the certificates");
+s.addChart(pres.charts.BAR, [{ name: "€ in 2026", labels: ["A · deliver in January", "B · authorisation + certificates", "Fine, low end (€300/t)", "Fine, high end (€500/t)"],
+  values: [0, 19057, 72379, 120631] }],
+  { x: M, y: 2.25, w: CW, h: 4.3, barDir: "col", chartColors: [HEX.accent1], showValue: true, dataLabelPosition: "outEnd",
+    dataLabelFormatCode: "€#,##0", dataLabelFontSize: 16, dataLabelFontBold: true, dataLabelColor: HEX.dk1, valAxisHidden: true,
+    valGridLine: { style: "none" }, catGridLine: { style: "none" }, catAxisLabelFontSize: 14, catAxisLabelColor: HEX.accent3,
+    showLegend: false, catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt", dataLabelFontFace: "+mn-lt", titleFontFace: "+mn-lt", legendFontFace: "+mn-lt", objectName: "bar cost per option" });
+T(s, "Demo invoices, computed by CBAM Helper: 241.3 t CO₂e after the order; EU default values incl. 2026 mark-up; fine Art. 26(2a) Reg. 2023/956 on all emissions of the year. €120,631 / €19,057 = 6.3×.",
+  { x: M, y: 6.75, w: CW, h: 0.3, fontSize: 11, color: C.accent3 });
+s.addNotes("Same 12 tonnes, four outcomes. The tool shows this before he signs the order.");
+
+// 5c by the numbers (measured)
+s = pres.addSlide({ masterName: "DARK", sectionTitle: "Tool" });
+head(s, "By the numbers", "Measured on our own code, not promised");
+[["19 / 19", "test invoices read by our parser (100 %); real DHL and Schenker samples via the AI fallback"],
+ ["0.02 s", "median time to read one invoice; < 10 s from upload to result on the live site"],
+ ["6 → 0", "manual look-ups per invoice line: TARIC, Annex I, origin rule, EC table, quarter price, 50 t sum"],
+ ["75", "countries with EU default values — 8,061 values, checked against the Commission’s Excel"],
+ ["~200", "automated tests on law, maths, reading and risk rules — runnable in the app"],
+ ["€0", "no sign-up, invoices not stored"]].forEach(([big, body], i) => {
+  const w = (CW - 0.7) / 3, x = M + (i % 3) * (w + 0.35), y = 2.35 + Math.floor(i / 3) * 2.2;
+  card(s, x, y, w, 1.95, true);
+  T(s, big, { x: x + 0.3, y: y + 0.25, w: w - 0.6, h: 0.75, fontSize: 36, bold: true, fontFace: "Arial", color: "E8956A" });
+  T(s, body, { x: x + 0.3, y: y + 1.0, w: w - 0.6, h: 0.85, fontSize: 14, color: C.accent4 });
+});
+T(s, "Measured 28.11.2026: 19 test PDFs (demo invoices, extra layouts, one real supplier invoice), parser timing on a standard server; live timing on cbam-helfer.streamlit.app with the 4 demo invoices.",
+  { x: M, y: 6.85, w: CW, h: 0.3, fontSize: 11, color: C.accent4 });
+s.addNotes("Every number here can be re-run: pytest, demo/compute_demo_numbers.py, data/build_default_values.py.");
+
 // 6 trust (creativity)
 pres.addSection({ title: "Criteria" });
 s = pres.addSlide({ masterName: "ACCENT", sectionTitle: "Criteria" });
@@ -139,6 +188,19 @@ s.addTable([[vhdr(""), vhdr("Typical CBAM tools"), vhdr("CBAM Helper")], ...vrow
 T(s, "Based on public product descriptions, Nov 2026. Threshold checks and default-value estimates exist elsewhere too (e.g. Apify “CBAM Report Helper”); the combination for small importers does not.",
   { x: M, y: 6.6, w: CW, h: 0.5, fontSize: 11, color: C.accent3 });
 s.addNotes("Be honest if asked: single features exist (threshold check, default values, AI chat). What nobody combines: PDF invoices in, a decision for the importer near 50 t, a risk check per invoice before the declaration, Austrian procedure, free. CBAMBOO’s own review tells near-threshold importers to look elsewhere.");
+
+// 6c price per year
+s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Criteria" });
+head(s, "Price per year", "Free — where others start at €948 a year");
+s.addChart(pres.charts.BAR, [{ name: "€ per year", labels: ["PwC CBAM module", "CarbonChain", "Dubrink premium", "CBAM Desk", "CbamTrack Starter", "CBAM Helper"],
+  values: [11880, 1990, 1990, 1740, 948, 0] }],
+  { x: M, y: 2.25, w: CW, h: 4.3, barDir: "bar", chartColors: [HEX.accent3], showValue: true, dataLabelPosition: "outEnd",
+    dataLabelFormatCode: "€#,##0", dataLabelFontSize: 14, dataLabelFontBold: true, dataLabelColor: HEX.dk1, valAxisHidden: true,
+    valGridLine: { style: "none" }, catGridLine: { style: "none" }, catAxisLabelFontSize: 14, catAxisLabelColor: HEX.dk1,
+    showLegend: false, catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt", dataLabelFontFace: "+mn-lt", titleFontFace: "+mn-lt", legendFontFace: "+mn-lt", objectName: "bar price per year" });
+T(s, "Public price lists, Nov 2026: PwC €990/month (3-year minimum), CarbonChain from €1,990/year, Dubrink €1,990/year, CBAM Desk from €145/month, CbamTrack Starter €79/month (a free plan covers 1 product).",
+  { x: M, y: 6.75, w: CW, h: 0.4, fontSize: 11, color: C.accent3 });
+s.addNotes("We are not cheaper by a percentage — we are free for the check. Business model later: monitoring for €19–49/month or white-label for freight forwarders.");
 
 // 7 interaction
 s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Criteria" });
