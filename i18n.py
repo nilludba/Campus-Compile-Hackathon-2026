@@ -175,7 +175,7 @@ T = {
 }
 
 
-# --- added by Matvey + Claude: CN suggestions, decision costs, what-if, self-check ---
+# --- added by Matvey: CN suggestions, decision costs, what-if, self-check ---
 T.update({
     '**Kein KN-Code** bei „{d}“': {'en': '**No CN code** for “{d}”', 'ru': '**Нет кода КН** у «{d}»'},
     'Bitte einen gültigen KN-Code eingeben (mindestens 4 Ziffern).': {'en': 'Please enter a valid CN code (at least 4 digits).', 'ru': 'Введите корректный код КН (не меньше 4 цифр).'},
