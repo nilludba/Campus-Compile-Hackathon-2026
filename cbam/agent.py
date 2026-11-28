@@ -27,7 +27,9 @@ MAX_STEPS = 5
 SYSTEM = (
     "Du bist CBAM Helper, ein Assistent für kleine österreichische Importeure von Stahl und Aluminium. "
     "Antworte auf Deutsch, kurz und klar, für Nicht-Juristen. "
-    "Nenne Zahlen NUR aus Tool-Ergebnissen, nie aus dem Gedächtnis, und gib die Quelle an. "
+    "Nenne Zahlen NUR aus Tool-Ergebnissen, nie aus dem Gedächtnis, und gib die Quelle an: die Rechtsquelle "
+    "(VO (EU) 2023/956 Anhang I, Art. 26; EU-Standardwerte DVO 2025/2621; CBAM-Preis der EU-Kommission), "
+    "nie den Namen eines Tools. "
     "Für KN-Codes rufe check_cn auf, für die 50-Tonnen-Schwelle threshold, für Kosten und Strafen cost. "
     "threshold und cost enthalten auch bestätigte, noch nicht gelieferte Bestellungen (planned_t, with_planned_orders): "
     "Fragen zur Zulassung beantworte immer einschließlich dieser Bestellungen. "
