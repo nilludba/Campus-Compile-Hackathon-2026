@@ -5,10 +5,16 @@ Short answers, max 2 sentences each. Numbers: `demo/demo_script.md`, sources: `d
 ## Creativity of the solution
 
 **"Isn't this just ChatGPT with a PDF upload?"**
-No. The AI only reads invoices and explains; Annex I, the 50 t threshold and every euro are computed by deterministic code with over 130 tests — you can run them from the sidebar.
+No. The AI only reads invoices and explains; Annex I, the 50 t threshold, every euro and the risk score are computed by deterministic code with about 200 tests — you can run them in the app (“Wie prüfen wir uns selbst?”).
 
 **"What is new compared to existing CBAM tools?"**
-Existing SME tools (e.g. CbamTrack from €79/month, CBAM Desk from €145/month) help you *report* once you are in scope. We help the importer *below or near* 50 t: read invoices, watch the threshold and warn before the order that pushes you over.
+CBAM tools (CBAMBOO, CBAM Desk, PwC €990/month, Dubrink €1,990/year) help you *report* once you are in scope; CBAMBOO's own review tells importers near 50 t to look elsewhere. We help exactly them: PDF invoices in, “this order takes you over 50 t” with € per option, a risk check per invoice before anything is declared, the Austrian AnEH procedure — free.
+
+**"But X already checks the 50 t threshold / origin exemptions."**
+True, single features exist (e.g. Apify “CBAM Report Helper” works on prepared shipment data). Nobody we found combines invoice PDFs, a decision before the order, a per-invoice risk check and the Austrian procedure for the small importer — and we say “in public product descriptions”, not “nobody in the world”.
+
+**"What does the risk check find that a report doesn't?"**
+Problems *before* the declaration: a steel item without CN code, a weight missing, a Turkish seller with German origin (keep the proof of origin), a Swiss trader with Chinese steel (still CBAM), DDP (who is the declarant?), the same invoice uploaded twice. Each finding has fixed points, the score is their sum — the AI only rewords them.
 
 **"What if the AI misreads a CN code?"**
 The extraction is rule-based (pdfplumber), not guessed; if a code is missing the app proposes one from the description, shows its confidence and the user confirms with one click. Everything after that is tested code.
@@ -16,7 +22,7 @@ The extraction is rule-based (pdfplumber), not guessed; if a code is missing the
 ## Quality of user interaction
 
 **"Who is the user and can he really use it?"**
-A workshop owner with no customs knowledge: result in one sentence first ("Careful: 41 of 50 t"), three steps, PDFs instead of codes, plain language, German/English/Russian.
+A workshop owner with no customs knowledge: result in one sentence first ("Careful: 41 of 50 t"), three steps, PDFs instead of codes, plain language, German/English, a risk score per invoice with what to do next.
 
 **"How does he know the number is right?"**
 Every line shows its formula (tonnes × EU default value × quarter price) and links to the Commission's table and EUR-Lex.

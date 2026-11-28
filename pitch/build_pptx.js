@@ -110,14 +110,35 @@ s.addNotes("Option A means planning the delivery date, not splitting shipments t
 pres.addSection({ title: "Criteria" });
 s = pres.addSlide({ masterName: "ACCENT", sectionTitle: "Criteria" });
 head(s, "Creativity of the solution", "The AI reads and explains. The law and the maths are tested code");
-[["No invented numbers", "Annex I, threshold and cost are rules checked by over 130 automated tests, runnable from the app."],
+[["No invented numbers", "Annex I, threshold, cost and the risk score are rules checked by about 200 automated tests, runnable from the app."],
  ["Every number has a source", "Click a value: formula, EU default value table, EUR-Lex article."],
- ["Warns before, not after", "Order confirmations count as planned imports — the warning comes before the goods arrive."]].forEach(([h, b], i) => {
+ ["Warns before, not after", "Order confirmations count as planned imports; the risk check flags weak invoices before anything is declared."]].forEach(([h, b], i) => {
   const w = (CW - 0.7) / 3, x = M + i * (w + 0.35);
   T(s, h, { x, y: 3.0, w, h: 0.6, fontSize: 22, bold: true, fontFace: "Arial", color: C.background1 });
   T(s, b, { x, y: 3.95, w, h: 1.8, fontSize: 16, color: "FBE3D3" });
 });
 s.addNotes("Language models make up numbers. We don’t let ours: it only extracts data from invoices and explains results.");
+
+// 6b vs. market
+s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Criteria" });
+head(s, "What others don’t do", "Others report. We help the small ones decide.");
+const vhdr = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: HEX.dk2 }, fontFace: "Arial" } });
+const vrows = [
+  ["Built for", "Importers above 50 t: reporting", "Importers near or below 50 t: the next decision"],
+  ["Input", "Shipment data, Excel, ERP", "The PDF invoices as they are (scans: AI reads)"],
+  ["Before declaring", "—", "Risk check per invoice: hidden CBAM goods, seller vs. origin, DDP, duplicates"],
+  ["Decision", "Cost report after the fact", "“This order takes you over 50 t” + € per option"],
+  ["Austria", "Generic EU", "AnEH checklist, German UI, supplier letter"],
+  ["Trust", "Reports and XML for the CBAM registry", "Formula and source next to every number, ~200 tests, AI only explains"],
+  ["Price", "€990/month (PwC) · €1,990/year (Dubrink)", "Free, no sign-up, invoices not stored"],
+].map((r) => [{ text: r[0], options: { bold: true, color: C.text1 } }, { text: r[1], options: { color: C.accent3 } },
+               { text: r[2], options: { bold: true, color: C.accent1 } }]);
+s.addTable([[vhdr(""), vhdr("Typical CBAM tools"), vhdr("CBAM Helper")], ...vrows],
+  { x: M, y: 2.3, w: CW, colW: [2.2, 4.3, CW - 6.5], fontSize: 14, fontFace: "Calibri", valign: "middle",
+    border: { type: "solid", pt: 0.75, color: HEX.accent6 }, fill: { color: HEX.lt1 }, rowH: 0.5, margin: 0.08 });
+T(s, "Based on public product descriptions, Nov 2026. Threshold checks and default-value estimates exist elsewhere too (e.g. Apify “CBAM Report Helper”); the combination for small importers does not.",
+  { x: M, y: 6.6, w: CW, h: 0.5, fontSize: 11, color: C.accent3 });
+s.addNotes("Be honest if asked: single features exist (threshold check, default values, AI chat). What nobody combines: PDF invoices in, a decision for the importer near 50 t, a risk check per invoice before the declaration, Austrian procedure, free. CBAMBOO’s own review tells near-threshold importers to look elsewhere.");
 
 // 7 interaction
 s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Criteria" });
@@ -125,7 +146,7 @@ head(s, "Quality of user interaction", "Built for someone who has never heard of
 [["One-sentence answer", "“Careful: 41 of 50 t.” Result first, details later."],
  ["No typing codes", "Upload PDFs. Missing code? A suggestion and one click to accept."],
  ["“What if?”", "Extra order or other country: new status and cost at once."],
- ["His language", "German, English, Russian. Plain words, no legal jargon."]].forEach(([h, b], i) => {
+ ["His language", "German and English. Plain words, no legal jargon."]].forEach(([h, b], i) => {
   const w = (CW - 0.35) / 2, x = M + (i % 2) * (w + 0.35), y = 2.4 + Math.floor(i / 2) * 2.0;
   card(s, x, y, w, 1.7, false);
   T(s, h, { x: x + 0.3, y: y + 0.3, w: w - 0.6, h: 0.5, fontSize: 20, bold: true, fontFace: "Arial", color: C.text1 });
@@ -148,7 +169,7 @@ s.addNotes("Placeholders: replace with two quotes from the validation calls, wit
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "Criteria" });
 T(s, "CBAM HELPER", { x: M, y: 1.2, w: CW, h: 0.4, fontSize: 14, bold: true, charSpacing: 3, color: "E8956A" });
 T(s, "Upload your invoices. Know your tonnes. Decide before the next order.", { x: M, y: 1.8, w: 11, h: 2.4, fontSize: 44, bold: true, fontFace: "Arial", color: C.background1 });
-T(s, "Try it: cbam-helfer.streamlit.app", { x: M, y: 5.3, w: CW / 2, h: 0.4, fontSize: 18, color: C.accent4 });
+T(s, "Try it: cbam-helfer.streamlit.app/?lang=en", { x: M, y: 5.3, w: CW / 2, h: 0.4, fontSize: 18, color: C.accent4 });
 T(s, "Code: github.com/nilludba/hackathon", { x: M + CW / 2, y: 5.3, w: CW / 2, h: 0.4, fontSize: 18, color: C.accent4 });
 T(s, "First assessment, not legal advice. Competent authority in Austria: AnEH, cbam@bmf.gv.at.", { x: M, y: 6.3, w: CW, h: 0.4, fontSize: 12, color: C.accent4 });
 s.addNotes("Thank you. Questions?");
