@@ -42,3 +42,24 @@ def test_parse_number_decimal_comma_hint():
     assert parse_number("33,500") == 33500
     assert parse_number("33,500", decimal_comma=True) == 33.5
     assert parse_number("1.234,5", decimal_comma=False) == 1234.5
+
+
+def test_cn_code_split_over_text_columns():
+    got = [(l["cn"], l["origin"]) for l in extract_lines(FX / "field_lbs_cn_split_columns.pdf")]
+    assert got == [("2523 29 00", "TR"), ("7602 00 90", "TR"), ("8544 49 93", "TR")]
+
+
+def test_german_table_without_lines_and_two_line_header():
+    (line,) = extract_lines(FX / "field_plain_de_two_line_header.pdf")
+    assert (line["cn"], line["net_mass_kg"], line["origin"]) == ("2523 29 00", 29467.0, "VN")
+
+
+def test_header_found_when_description_is_split_goods_description():
+    (line,) = extract_lines(FX / "field_long_en_goods_description.pdf")
+    assert (line["cn"], line["net_mass_kg"], line["origin"]) == ("7210 49 00", 6078.9, "CA")
+
+
+def test_page_footer_is_not_merged_into_the_last_position():
+    last = extract_lines(FX / "field_footer_not_merged.pdf")[-1]
+    assert (last["cn"], last["net_mass_kg"]) == ("7616 99 10", 1125.5)
+    assert "Hackathon" not in last["description"]

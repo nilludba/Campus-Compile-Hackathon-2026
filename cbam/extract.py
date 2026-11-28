@@ -360,6 +360,19 @@ def _split_row(row, mapping):
     return out
 
 
+def _continuation(cells, mapping):
+    """A row that only continues the position above ('Bosnien und' / 'Herzegowina', '2523 29' / '00',
+    wrapped description): no weight, no CN code of its own and no position number in the first column."""
+    cell = lambda f: cells[mapping[f]] if f in mapping and mapping[f] < len(cells) else ""
+    weight = cell("net_mass_kg") or cell("qty")
+    if re.search(r"\d", weight) or len(re.sub(r"\D", "", cell("cn"))) >= 4:
+        return False
+    first = cells[0] if cells else ""
+    filled = sum(1 for c in cells if c)
+    # a footer line spreads over most columns; wrapped text sits in one to three of them
+    return not re.fullmatch(r"\d{1,3}[.)]?", first) and 0 < filled <= 3
+
+
 def _lines_from_table(table, meta, decimal_comma=False):
     lines, mapping, factor = [], None, 1.0
     pending, header, header_open = [], None, False
@@ -382,11 +395,9 @@ def _lines_from_table(table, meta, decimal_comma=False):
                 factor = _header_unit_factor(header[mapping["net_mass_kg"]])
             continue
         header_open = False
-        d = mapping.get("description")
-        if pending and d is not None and d < len(cells) and cells[d] and not any(
-                c for i, c in enumerate(cells) if i != d):  # description wrapped onto its own row
-            pending[-1] = list(pending[-1])
-            pending[-1][d] = f"{pending[-1][d] or ''} {cells[d]}".strip()
+        if pending and _continuation(cells, mapping):  # text of the position above wrapped onto its own row
+            prev = list(pending[-1]) + [""] * max(0, len(cells) - len(pending[-1]))
+            pending[-1] = [f"{(a or '').strip()} {b}".strip() if b else a for a, b in zip(prev, cells + [""] * len(prev))]
             continue
         pending += _split_row(row, mapping)
     for row in pending:
@@ -400,13 +411,16 @@ def _lines_from_table(table, meta, decimal_comma=False):
             continue
         if mass is None and not normalize_cn_text(get("cn")):
             continue
-        lines.append({
-            "description": desc,
-            "cn": normalize_cn_text(get("cn")),
-            "net_mass_kg": mass,
-            "origin": normalize_origin(get("origin")),
-            **meta,
-        })
+        cn, origin = normalize_cn_text(get("cn")), normalize_origin(get("origin"))
+        if not cn or len(cn.replace(" ", "")) < 8 or not origin:
+            # text-position tables split "2523 29 00" or "United Arab Emirates" over several columns
+            rest = " ".join((c or "").replace("\n", " ") for i, c in enumerate(row) if i != mapping.get("description"))
+            m = CN_RE.search(rest)
+            found = re.sub(r"\D", "", m.group(1)) if m else ""
+            if len(found) >= 8 and (not cn or len(found) > len(cn.replace(" ", ""))):  # 8 digits: never a year
+                cn = normalize_cn_text(m.group(1))
+            origin = origin or normalize_origin(rest)
+        lines.append({"description": desc, "cn": cn, "net_mass_kg": mass, "origin": origin, **meta})
     return lines
 
 
@@ -425,12 +439,13 @@ def extract_pdf(path, name=None):
         for page in pdf.pages:
             for table in page.extract_tables():
                 lines += _lines_from_table(table, meta, dc)
-        for settings in TEXT_TABLES:  # no ruled table found: columns from text positions
-            if lines:
-                break
-            for page in pdf.pages:
-                for table in _below_header(page).extract_tables(settings):
-                    lines += _lines_from_table(table, meta, dc)
+        if not lines:  # no ruled table: columns from text positions - keep the reading with most complete rows
+            candidates = []
+            for settings in TEXT_TABLES:
+                found = [l for page in pdf.pages for table in _below_header(page).extract_tables(settings)
+                         for l in _lines_from_table(table, meta, dc)]
+                candidates.append((sum(1 for l in found if l["cn"] and l["net_mass_kg"]), len(found), found))
+            lines = max(candidates, key=lambda c: c[:2])[2]
         if not lines:  # no table at all: one line of text per position (CN code + mass with unit)
             lines = _lines_from_text(text, meta)
     origin, doc_mass = _doc_origin(text), _doc_mass(text)
@@ -443,18 +458,21 @@ def extract_pdf(path, name=None):
     return lines
 
 
-HEADER_WORDS = {"description", "beschreibung", "warenbeschreibung", "warenbezeichnung", "bezeichnung", "artikel"}
+HEADER_WORDS = {"description", "beschreibung", "warenbeschreibung", "warenbezeichnung", "bezeichnung", "artikel",
+                "goods", "item", "pos", "pos.", "origin", "ursprung", "herkunft", "weight", "gewicht", "net", "netto",
+                "kg", "hs", "code", "warennummer", "kn-code", "zolltarifnummer", "qty", "menge", "quantity", "stück"}
 
 
 def _below_header(page):
-    """Crop the page to start at the line-item header: the letterhead above it confuses the
-    text-position table finder (columns from the address block, header split in two)."""
-    words = page.extract_words()
-    for w in words:
-        if w["text"].lower().strip(":") in HEADER_WORDS:
-            same_line = [x for x in words if abs(x["top"] - w["top"]) < 3]
-            if len(same_line) >= 3:
-                return page.crop((0, max(0, w["top"] - 2), page.width, page.height))
+    """Crop the page to start at the line-item header (the first text line with 3+ column words):
+    the letterhead above it confuses the text-position table finder."""
+    rows = {}
+    for w in page.extract_words():
+        rows.setdefault(round(w["top"] / 3), []).append(w)
+    for key in sorted(rows):
+        ws = rows[key]
+        if sum(w["text"].lower().strip(":/()") in HEADER_WORDS for w in ws) >= 3:
+            return page.crop((0, max(0, min(w["top"] for w in ws) - 2), page.width, page.height))
     return page
 
 
