@@ -122,8 +122,10 @@ TEXT_TABLES = [
 ]
 
 
-def parse_number(s):
-    """'10.200,0' -> 10200.0 ; '10,200.5' -> 10200.5 ; '380' -> 380.0 ; '' -> None."""
+def parse_number(s, decimal_comma=False):
+    """'10.200,0' -> 10200.0 ; '10,200.5' -> 10200.5 ; '380' -> 380.0 ; '' -> None.
+    '33,500' is ambiguous: thousands in English, 33.5 in German - decimal_comma=True (the
+    document writes its other numbers the German way) reads it as 33.5."""
     s = re.sub(r"[^\d,.\-]", "", str(s or ""))
     if not s:
         return None
@@ -134,7 +136,7 @@ def parse_number(s):
             s = s.replace(",", "")
     elif "," in s:
         head, _, tail = s.rpartition(",")
-        s = s.replace(",", "") if len(tail) == 3 and head else s.replace(",", ".")
+        s = s.replace(",", "") if len(tail) == 3 and head and not decimal_comma else s.replace(",", ".")
     elif s.count(".") > 1 or (s.count(".") == 1 and len(s.split(".")[1]) == 3 and s.split(".")[0]):
         s = s.replace(".", "")                    # 1.234 / 1.234.567 as thousands separators
     try:
@@ -152,17 +154,17 @@ def _unit_factor(unit):
     return 1.0 if u.startswith("k") else LB_KG if u.startswith(("lb", "pound")) else 1000.0
 
 
-def parse_mass(cell, weight_column=False, column_factor=1.0):
+def parse_mass(cell, weight_column=False, column_factor=1.0, decimal_comma=False):
     """Mass in kg from a cell: '60.000 kg' -> 60000, '12,5 t' -> 12500, '50 lbs' -> 22.7.
     A plain number counts only in a weight column (unit from its header, kg if none);
     '46 Stk' never counts."""
     m = UNIT_RE.search(str(cell or ""))
     if m:
-        v = parse_number(m.group(1).replace(" ", ""))
+        v = parse_number(m.group(1).replace(" ", ""), decimal_comma)
         if v is not None:
             return round(v * _unit_factor(m.group(2)), 3)
     if weight_column and not re.search(r"[a-zA-Z]{2,}", str(cell or "").replace("kg", "")):
-        v = parse_number(cell)
+        v = parse_number(cell, decimal_comma)
         return None if v is None else round(v * column_factor, 3)
     return None
 
@@ -308,6 +310,13 @@ def _doc_origin(text):
     return None
 
 
+def _decimal_comma(text):
+    """True if the document writes numbers the German way (1.234,56) more often than the English way."""
+    de = len(re.findall(r"\d\.\d{3},\d|\b\d+,\d{1,2}\b(?![.,]\d)", text))
+    en = len(re.findall(r"\d,\d{3}\.\d|\b\d+\.\d{1,2}\b(?![.,]\d)", text))
+    return de > en
+
+
 def _doc_mass(text):
     m = re.search(r"(?:Nettogewicht|Net weight|Nettomasse|Gesamtgewicht netto)\s*[:]?\s*([\d.,\s]+\s*(?:kg|t)\b)", text, re.I)
     return parse_mass(m.group(1)) if m else None
@@ -351,22 +360,42 @@ def _split_row(row, mapping):
     return out
 
 
-def _lines_from_table(table, meta):
+def _lines_from_table(table, meta, decimal_comma=False):
     lines, mapping, factor = [], None, 1.0
-    pending = []
+    pending, header, header_open = [], None, False
     for row in table:
+        cells = [(c or "").strip() for c in row]
         if mapping is None:
             mapping = _map_header(row)
-            if mapping and "net_mass_kg" in mapping:
-                factor = _header_unit_factor(row[mapping["net_mass_kg"]])
+            if mapping:
+                header, header_open = cells, True
+                if "net_mass_kg" in mapping:
+                    factor = _header_unit_factor(row[mapping["net_mass_kg"]])
+            continue
+        if not any(cells):
+            continue
+        if header_open and not re.search(r"\d", "".join(cells).replace("(kg)", "")):
+            # header continued on the next text line ("Country of" / "Origin", "Net Weight" / "(kg)")
+            header = [f"{h} {c}".strip() for h, c in zip(header, cells)]
+            mapping = _map_header(header) or mapping
+            if "net_mass_kg" in mapping:
+                factor = _header_unit_factor(header[mapping["net_mass_kg"]])
+            continue
+        header_open = False
+        d = mapping.get("description")
+        if pending and d is not None and d < len(cells) and cells[d] and not any(
+                c for i, c in enumerate(cells) if i != d):  # description wrapped onto its own row
+            pending[-1] = list(pending[-1])
+            pending[-1][d] = f"{pending[-1][d] or ''} {cells[d]}".strip()
             continue
         pending += _split_row(row, mapping)
     for row in pending:
         get = lambda f: (row[mapping[f]] or "").strip() if f in mapping and mapping[f] < len(row) else ""
         desc = re.sub(r"\s+", " ", get("description"))
-        mass = parse_mass(get("net_mass_kg"), weight_column=True, column_factor=factor) if "net_mass_kg" in mapping else None
+        mass = (parse_mass(get("net_mass_kg"), weight_column=True, column_factor=factor, decimal_comma=decimal_comma)
+                if "net_mass_kg" in mapping else None)
         if mass is None and "qty" in mapping:
-            mass = parse_mass(get("qty"))
+            mass = parse_mass(get("qty"), decimal_comma=decimal_comma)
         if not desc or re.match(r"(zwischen)?(summe|total|gesamt|subtotal)", desc, re.I):
             continue
         if mass is None and not normalize_cn_text(get("cn")):
@@ -391,16 +420,17 @@ def extract_pdf(path, name=None):
         date, number, supplier, doc_type = _header_fields(text)
         meta = {"date": date, "supplier": supplier, "invoice": number or name,
                 "doc_type": doc_type, "file": name, **_parties(text, supplier)}
+        dc = _decimal_comma(text)
         lines = []
         for page in pdf.pages:
             for table in page.extract_tables():
-                lines += _lines_from_table(table, meta)
+                lines += _lines_from_table(table, meta, dc)
         for settings in TEXT_TABLES:  # no ruled table found: columns from text positions
             if lines:
                 break
             for page in pdf.pages:
-                for table in page.extract_tables(settings):
-                    lines += _lines_from_table(table, meta)
+                for table in _below_header(page).extract_tables(settings):
+                    lines += _lines_from_table(table, meta, dc)
         if not lines:  # no table at all: one line of text per position (CN code + mass with unit)
             lines = _lines_from_text(text, meta)
     origin, doc_mass = _doc_origin(text), _doc_mass(text)
@@ -413,6 +443,21 @@ def extract_pdf(path, name=None):
     return lines
 
 
+HEADER_WORDS = {"description", "beschreibung", "warenbeschreibung", "warenbezeichnung", "bezeichnung", "artikel"}
+
+
+def _below_header(page):
+    """Crop the page to start at the line-item header: the letterhead above it confuses the
+    text-position table finder (columns from the address block, header split in two)."""
+    words = page.extract_words()
+    for w in words:
+        if w["text"].lower().strip(":") in HEADER_WORDS:
+            same_line = [x for x in words if abs(x["top"] - w["top"]) < 3]
+            if len(same_line) >= 3:
+                return page.crop((0, max(0, w["top"] - 2), page.width, page.height))
+    return page
+
+
 CN_RE = re.compile(r"(?<![\d.,])(\d{4}\s?\d{2}(?:\s?\d{2})?(?:\s?\d{2})?)(?![\d.,])")
 
 
@@ -420,7 +465,15 @@ def _lines_from_text(text, meta):
     """Last resort for PDFs without any detectable table: a text line with a CN code
     and a mass with unit ('... 7208 39 00 ... 60.000 kg ...') is one position."""
     lines = []
-    for raw in text.splitlines():
+    raws = text.splitlines()
+    for i, raw in enumerate(raws):
+        if CN_RE.search(raw) and not UNIT_RE.search(raw):  # position wrapped: mass on the next line(s)
+            for nxt in raws[i + 1:i + 3]:
+                if CN_RE.search(nxt):
+                    break
+                raw = f"{raw} {nxt}"
+                if UNIT_RE.search(nxt):
+                    break
         cn_m, mass_m = CN_RE.search(raw), UNIT_RE.search(raw)
         if not cn_m or not mass_m or mass_m.start() < cn_m.start():
             continue
@@ -433,15 +486,23 @@ def _lines_from_text(text, meta):
     return lines
 
 
-CSV_ALIASES = {
-    "description": ["description", "beschreibung", "warenbezeichnung"],
-    "cn": ["cn", "kn", "kn-code", "hs", "cn_code"],
-    "net_mass_kg": ["net_mass_kg", "netto_kg", "nettogewicht", "net_weight_kg", "netto kg"],
-    "origin": ["origin", "ursprung", "country_of_origin"],
-    "date": ["date", "datum", "invoice_date"],
-    "supplier": ["supplier", "lieferant", "seller"],
-    "invoice": ["invoice", "rechnung", "invoice_no", "rechnungsnummer"],
+CSV_ALIASES = {  # compared without spaces, case and punctuation: "Netto (kg)" == "nettokg"
+    "description": ["description", "beschreibung", "warenbezeichnung", "warenbeschreibung", "artikelbezeichnung",
+                    "bezeichnung", "artikel", "item", "itemdescription", "goods", "product", "produkt", "text"],
+    "cn": ["cn", "kn", "kncode", "hs", "hscode", "cncode", "zolltarifnr", "zolltarifnummer", "zolltarif",
+           "warennummer", "tarifnummer", "taric", "commoditycode", "customscode"],
+    "net_mass_kg": ["netmasskg", "nettokg", "nettogewicht", "nettogewichtkg", "netweightkg", "netweight",
+                    "gewichtnettokg", "gewichtnetto", "nettomasse", "nettomassekg", "eigenmasse", "netmass"],
+    "origin": ["origin", "ursprung", "ursprungsland", "herkunft", "herkunftsland", "countryoforigin", "coo"],
+    "date": ["date", "datum", "invoicedate", "belegdatum", "rechnungsdatum", "lieferdatum"],
+    "supplier": ["supplier", "lieferant", "seller", "verkäufer", "kreditor", "vendor"],
+    "invoice": ["invoice", "rechnung", "invoiceno", "invoicenumber", "rechnungsnummer", "rechnungsnr", "belegnr",
+                "belegnummer", "beleg"],
 }
+
+
+def _csv_key(c):
+    return re.sub(r"[^a-z0-9äöü]", "", (c or "").strip().lower())
 
 
 def extract_csv(path, name=None):
@@ -454,14 +515,15 @@ def extract_csv(path, name=None):
     name = name or Path(getattr(path, "name", str(path))).name
     dialect = csv.Sniffer().sniff(raw.splitlines()[0], delimiters=",;\t")
     reader = csv.DictReader(raw.splitlines(), dialect=dialect)
-    cols = {c.strip().lower(): c for c in reader.fieldnames}
+    cols = {_csv_key(c): c for c in reader.fieldnames}
     pick = {f: next((cols[a] for a in al if a in cols), None) for f, al in CSV_ALIASES.items()}
+    dc = dialect.delimiter == ";" or _decimal_comma(raw)  # ';' CSV = German Excel export, 17,5 = 17.5
     if not pick["description"] or not pick["net_mass_kg"]:
         raise ExtractionError(f"{name}: needs at least description and net mass columns")
     lines = []
     for r in reader:
         g = lambda f: (r.get(pick[f]) or "").strip() if pick[f] else ""
-        mass = parse_number(g("net_mass_kg"))
+        mass = parse_number(g("net_mass_kg"), dc)
         if mass is None:
             continue
         lines.append({
