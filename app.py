@@ -128,7 +128,8 @@ div[data-testid="stMetricLabel"] p { color: #6E6E73; }
 .risk-q td { padding: .15rem 1.2rem .15rem 0; border-bottom: 1px solid rgba(29,29,31,.06); }
 .st-key-cta_own button { min-height: 3.4rem; border-radius: 12px; }
 .st-key-cta_own button p { font-size: 1.15rem; font-weight: 600; }
-.st-key-cta_demo { display: flex; justify-content: center; }
+.st-key-cta_demo { width: 100% !important; display: flex; justify-content: center; }
+.st-key-cta_demo .stButton, .st-key-cta_demo [data-testid="stButton"] { display: flex; justify-content: center; width: 100%; }
 .st-key-cta_demo button { min-height: 2.1rem; padding: .25rem 1rem; }
 .st-key-cta_demo button p { font-size: .9rem; }
 .cta-trust { text-align: center; color: #424245; font-size: .88rem; margin-top: .7rem; }
