@@ -4,6 +4,7 @@ Three importers, one per result state:
   A_befreit/  Fensterbau Moser KG, Graz       ->  4,2 t CBAM goods  (exempt  -> "Bericht herunterladen")
   B_knapp/    Stahlhandel Wieser GmbH, Villach -> 43,5 t           (near    -> "Brief erstellen")
   C_ueber/    Alu-Fassaden Berger GmbH, Linz   -> 63,0 t           (over    -> "Checkliste öffnen")
+  D_15t/      Schlosserei Kofler e.U., Klagenfurt -> 15,0 t from Korea and Vietnam (exempt, far below 50 t)
 All companies, addresses and numbers are invented.
 Run:  python demo/make_test_invoices.py
 """
@@ -13,12 +14,14 @@ from pathlib import Path
 import make_demo_invoices as base
 
 OUT = Path(__file__).resolve().parent / "test_invoices"
-base.ORIGIN_NAME.update({"IN": "Indien (IN)"})
+base.ORIGIN_NAME.update({"IN": "Indien (IN)", "KR": "Südkorea (KR)", "VN": "Vietnam (VN)"})
 
 SUPPLIERS = {
     "IN": ("Pune Demo Metals Pvt. Ltd.", "Plot 14, MIDC Chakan, Pune 410501, Maharashtra, Indien"),
     "CN": ("Tianjin Demo Steel Pipe Co., Ltd.", "No. 5 Demo Avenue, Binhai New Area, Tianjin, China"),
     "TR": ("Ege Demo Sac Sanayi A.Ş.", "Atatürk OSB 10007 Sok. No. 3, 35620 Çiğli/İzmir, Türkei"),
+    "KR": ("Busan Demo Steel Co., Ltd.", "88 Demo-ro, Saha-gu, Busan 49300, Südkorea"),
+    "VN": ("Hai Phong Demo Aluminium JSC", "Lot C4, Demo Industrial Zone, Hai Phong, Vietnam"),
     "CN_AL": ("Foshan Demo Aluminium Plate Co., Ltd.", "No. 21 Demo Road, Nanhai District, Foshan, Guangdong, China"),
 }
 
@@ -59,6 +62,16 @@ SETS = {
         inv("C3_Berger_TR.pdf", "EGS-26-1290", "03.11.2026", "TR", [
             ("Unterkonstruktion Fassade, Stahlprofile geschweißt, feuerverzinkt", "7308 90 98", "TR", "40 Stk", 13000.0, 28600.00),
         ]),
+    ]),
+    "D_15t": ("Schlosserei Kofler e.U., Rosentaler Straße 12, 9020 Klagenfurt, Österreich, UID ATU00000004", [
+        inv("D1_Kofler_KR.pdf", "BDS-2026-0418", "12.05.2026", "KR", [
+            ("Nahtlose Stahlrohre, warmgefertigt, 60,3x4 mm", "7304 19 10", "KR", "120 Stk", 6200.0, 9300.00),
+            ("Stahlwinkel L 50x50x5, S235JR", "7216 21 00", "KR", "80 Stk", 3300.0, 3630.00),
+        ], incoterm="CIF Koper"),
+        inv("D2_Kofler_VN.pdf", "HPA-26-0772", "02.09.2026", "VN", [
+            ("Aluminium-Strangpressprofile EN AW-6063, eloxiert", "7604 29 90", "VN", "260 Stangen", 5500.0, 19250.00),
+            ("Dichtungsprofile aus Gummi", "4016 93 00", "VN", "40 Rollen", 300.0, 900.00),
+        ], incoterm="CIF Koper"),
     ]),
 }
 
