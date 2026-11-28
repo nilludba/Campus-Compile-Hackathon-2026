@@ -19,7 +19,8 @@ from cbam.threshold import threshold_status
 # Newest first; if a model is retired (404), rate-limited (429) or overloaded (5xx), the next one is tried.
 # See https://ai.google.dev/gemini-api/docs/deprecations
 MODELS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")
-TIMEOUT_S = 25  # per model; the page must not hang for minutes
+TIMEOUT_S = 15  # per model; the page must not hang for minutes
+_ORDER = list(MODELS)  # a model that timed out or failed moves to the back for the rest of the process
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 MAX_STEPS = 5
 
@@ -28,6 +29,8 @@ SYSTEM = (
     "Antworte auf Deutsch, kurz und klar, für Nicht-Juristen. "
     "Nenne Zahlen NUR aus Tool-Ergebnissen, nie aus dem Gedächtnis, und gib die Quelle an. "
     "Für KN-Codes rufe check_cn auf, für die 50-Tonnen-Schwelle threshold, für Kosten und Strafen cost. "
+    "threshold und cost enthalten auch bestätigte, noch nicht gelieferte Bestellungen (planned_t, with_planned_orders): "
+    "Fragen zur Zulassung beantworte immer einschließlich dieser Bestellungen. "
     "Beantworte nur Fragen zu CBAM, Zoll und den Importen des Nutzers; bei anderen Themen sag in einem Satz, "
     "dass du nur dabei hilfst. "
     "Wenn ein Tool etwas nicht weiß, sag das. Du gibst keine Rechtsberatung; verweise bei Zweifeln auf "
@@ -39,9 +42,11 @@ TOOLS = [{"function_declarations": [
      "description": "Prüft, ob ein KN-Code (Zolltarifnummer) unter Anhang I der CBAM-Verordnung fällt.",
      "parameters": {"type": "object", "properties": {"cn": {"type": "string"}}, "required": ["cn"]}},
     {"name": "threshold",
-     "description": "Summe der CBAM-Waren im Jahr, Anteil an der 50-t-Schwelle, Status und Prognose."},
+     "description": "Summe der CBAM-Waren im Jahr, Anteil an der 50-t-Schwelle, Status und Prognose; "
+                    "dazu bestätigte Bestellungen (planned_t) und ob sie die Schwelle überschreiten."},
     {"name": "cost",
-     "description": "Graue Emissionen, Kosten der CBAM-Zertifikate und Strafrahmen ohne Zulassung."},
+     "description": "Graue Emissionen, Kosten der CBAM-Zertifikate und Strafrahmen ohne Zulassung; "
+                    "with_planned_orders: dasselbe einschließlich bestätigter Bestellungen."},
 ]}]
 
 
@@ -55,12 +60,22 @@ def run_tool(name, args, ctx):
             return {"error": str(e)}
     if name == "threshold":
         today = date.today() if int(ctx["year"]) == date.today().year else None  # else the forecast can lie in the past
-        return threshold_status(cbam_lines, ctx["year"], today=today)
+        out = threshold_status(cbam_lines, ctx["year"], today=today)
+        planned_t = sum(l.get("net_mass_kg") or 0 for l in ctx.get("planned") or []) / 1000
+        if planned_t:
+            after = out["total_t"] + planned_t
+            out.update(planned_t=round(planned_t, 3), total_with_planned_t=round(after, 3),
+                       planned_crosses_threshold=after > out["threshold_t"] >= out["total_t"])
+        return out
     if name == "cost":
         if ctx.get("values") is None or ctx.get("prices") is None:
             return {"error": "Standardwerte oder Zertifikatspreis fehlen."}
         year_lines = [r for r in cbam_lines if str(r.get("date", "")).startswith(str(ctx["year"]))]
-        return estimate_cost(year_lines, ctx["prices"], ctx["values"])
+        out = estimate_cost(year_lines, ctx["prices"], ctx["values"])
+        if ctx.get("planned"):
+            after = estimate_cost(year_lines + list(ctx["planned"]), ctx["prices"], ctx["values"])
+            out["with_planned_orders"] = {k: after[k] for k in ("total_emissions_t", "certificate_cost_eur", "penalty_range_eur")}
+        return out
     return {"error": f"Unbekanntes Tool: {name}"}
 
 
@@ -77,10 +92,11 @@ def _json_safe(x):
 
 def _post(body, api_key):
     data = json.dumps(_json_safe(body), allow_nan=False).encode()
-    for i, model in enumerate(MODELS):
+    order = list(_ORDER)
+    for i, model in enumerate(order):
         req = urllib.request.Request(URL.format(model=model), data=data, method="POST",
                                      headers={"Content-Type": "application/json", "x-goog-api-key": api_key})
-        last = i == len(MODELS) - 1
+        last = i == len(order) - 1
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT_S) as resp:
                 return json.load(resp)
@@ -90,6 +106,8 @@ def _post(body, api_key):
         except (TimeoutError, urllib.error.URLError) as e:  # slow model: try the next, faster one
             if last or not isinstance(getattr(e, "reason", e), TimeoutError):
                 raise
+        _ORDER.remove(model)  # do not wait for it again on the next step or question
+        _ORDER.append(model)
 
 
 FALLBACK = {
@@ -115,8 +133,22 @@ def fallback_answer(ctx, reason="no_key", language="Deutsch", detail=""):
     """Deterministic summary used when no API key is set or the API fails."""
     head, verdicts, tail, reasons = FALLBACK.get(language, FALLBACK["Deutsch"])
     s = run_tool("threshold", {}, ctx)
-    return (head.format(year=ctx["year"], t=s["total_t"], share=s["share"]) + verdicts[s["status"]]
+    orders = ""
+    if s.get("planned_t"):
+        orders = " " + PLANNED_NOTE.get(language, PLANNED_NOTE["Deutsch"])[bool(s["planned_crosses_threshold"])].format(
+            p=s["planned_t"], t=s["total_with_planned_t"])
+    return (head.format(year=ctx["year"], t=s["total_t"], share=s["share"]) + verdicts[s["status"]] + orders
             + tail.format(r=reasons[reason] + (f" — {detail}" if detail else "")))
+
+
+PLANNED_NOTE = {  # (stays under 50 t, crosses 50 t)
+    "Deutsch": ("Mit den bestätigten Bestellungen ({p:.1f} t) kommen Sie auf {t:.1f} t und bleiben unter 50 t.",
+                "Mit den bestätigten Bestellungen ({p:.1f} t) kommen Sie auf {t:.1f} t — über 50 t: "
+                "Zulassung vor der Lieferung beantragen oder die Lieferung ins nächste Jahr legen."),
+    "Englisch": ("With the confirmed orders ({p:.1f} t) you reach {t:.1f} t and stay under 50 t.",
+                 "With the confirmed orders ({p:.1f} t) you reach {t:.1f} t — over 50 t: apply for authorisation "
+                 "before the delivery or move the delivery to next year."),
+}
 
 
 def answer(question, ctx, api_key=None, post=_post, language="Deutsch"):

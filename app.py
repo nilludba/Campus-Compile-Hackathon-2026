@@ -3,7 +3,9 @@
 import html
 import json
 import io
+import logging
 import os
+import time
 from datetime import date
 from pathlib import Path
 
@@ -378,11 +380,15 @@ def chat_dialog():
         if not api_key and not lines_:  # the fixed summary needs invoices; never show "0 t" as an answer
             text, calls = _("Ohne KI-Assistent kann ich nur Ihre Rechnungen zusammenfassen — bitte zuerst unter „Prüfen“ hochladen."), []
         else:
-            ctx = {"lines": lines_, "year": int(globals().get("year") or date.today().year),
+            planned_ = [{**l, "cbam": True, "sector": check_annex_i(l["cn"])["sector"]}
+                        for l in globals().get("planned_cbam") or []]  # confirmed orders, not yet imported
+            ctx = {"lines": lines_, "planned": planned_, "year": int(globals().get("year") or date.today().year),
                    "values": default_values, "prices": prices}
+            t0 = time.perf_counter()
             with st.spinner(_("CBAM Helper rechnet …")):
                 text, calls = answer(question, ctx, api_key=api_key,
                                      language={"de": "Deutsch", "en": "Englisch"}[L])
+            logging.info("chat answer in %.1f s, %d tool calls", time.perf_counter() - t0, len(calls))
         history.append((question, text, calls))
     for q, text, calls in reversed(history):
         st.chat_message("user").write(q)

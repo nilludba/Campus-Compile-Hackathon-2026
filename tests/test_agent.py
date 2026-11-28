@@ -3,6 +3,9 @@ from pathlib import Path
 
 import pytest
 
+import io
+
+import cbam.agent as agent
 import cbam.annex
 from cbam.agent import answer, run_tool
 
@@ -20,6 +23,12 @@ CTX = {
 @pytest.fixture(autouse=True)
 def fixture_annex(monkeypatch):
     monkeypatch.setattr(cbam.annex, "load_annex", lambda path=None: ENTRIES)
+
+
+@pytest.fixture(autouse=True)
+def _fresh_model_order():
+    agent._ORDER[:] = agent.MODELS  # a demoted model from one test must not change the next
+
 
 
 def test_no_key_gives_deterministic_answer():
@@ -130,3 +139,33 @@ def test_post_moves_on_after_timeout(monkeypatch):
 
     monkeypatch.setattr(agent.urllib.request, "urlopen", fake_urlopen)
     assert agent._post({}, "k") == {"ok": 1} and len(tried) == 2
+
+
+def test_failed_model_is_tried_last_next_time(monkeypatch):
+    tried = []
+
+    def fake_urlopen(req, timeout):
+        tried.append(req.full_url)
+        if agent.MODELS[0] in req.full_url:
+            raise agent.urllib.error.HTTPError(req.full_url, 503, "busy", None, None)
+        return io.BytesIO(b'{"ok": 1}')
+    monkeypatch.setattr(agent.urllib.request, "urlopen", fake_urlopen)
+    agent._post({}, "k")
+    agent._post({}, "k")
+    assert agent.MODELS[0] in tried[0] and agent.MODELS[1] in tried[2]  # second call skips the busy model
+
+
+def test_threshold_and_cost_include_planned_orders():
+    ctx = {"year": 2025, "lines": [{"cbam": True, "sector": "iron_steel", "net_mass_kg": 41000, "date": "2025-03-01",
+                                    "cn": "7216 33 10", "origin": "TR"}],
+           "planned": [{"cbam": True, "sector": "aluminium", "net_mass_kg": 12000, "date": "2025-11-20",
+                        "cn": "7604 29 90", "origin": "CN"}]}
+    t = agent.run_tool("threshold", {}, ctx)
+    assert (t["total_t"], t["planned_t"], t["total_with_planned_t"], t["planned_crosses_threshold"]) == (41.0, 12.0, 53.0, True)
+
+
+def test_fallback_mentions_order_that_crosses_50_t():
+    ctx = {"year": 2025, "lines": [{"cbam": True, "sector": "iron_steel", "net_mass_kg": 41000, "date": "2025-03-01"}],
+           "planned": [{"cbam": True, "sector": "aluminium", "net_mass_kg": 12000, "date": "2025-11-20"}]}
+    text, _ = answer("Muss ich die Zulassung beantragen?", ctx)
+    assert "53.0 t" in text and "Zulassung vor der Lieferung" in text
