@@ -126,7 +126,7 @@ div[data-testid="stMetricLabel"] p { color: #6E6E73; }
 .risk-f span:not(.dot) { color: #6E6E73; font-size: .92rem; }
 .risk-q { border-collapse: collapse; font-size: .9rem; }
 .risk-q td { padding: .15rem 1.2rem .15rem 0; border-bottom: 1px solid rgba(29,29,31,.06); }
-.st-key-cta_own button { min-height: 58px !important; border-radius: 14px; }
+.st-key-cta_own button { min-height: 58px !important; border-radius: 4px; }
 .st-key-cta_own button p { font-size: 20px !important; font-weight: 600; }
 .st-key-cta_demo { width: 100% !important; display: flex !important; justify-content: center; }
 .st-key-cta_demo [data-testid="stButton"] { width: auto !important; }
