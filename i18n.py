@@ -436,6 +436,15 @@ T.update({
     '🟢 Niedrig': {'en': '🟢 Low'},
 })
 
+T.update({
+    "{n} CBAM-Position(en) ohne Nettogewicht, z. B. „{item}“.": {"en": "{n} CBAM item(s) without net weight, e.g. “{item}”."},
+    "{n} CBAM-Position(en) ohne Ursprungsland, z. B. „{item}“.": {"en": "{n} CBAM item(s) without country of origin, e.g. “{item}”."},
+    "Verkäufer in {seller}, aber „{item}“ mit Ursprung {origin}.": {"en": "Seller in {seller}, but “{item}” originates in {origin}."},
+    "Verkäufer in {seller}, „{item}“ mit Ursprung {origin}.": {"en": "Seller in {seller}, “{item}” originates in {origin}."},
+    "Für diese Position kein CBAM, wenn der Ursprung stimmt — Ursprungsnachweis (z. B. Lieferantenerklärung) archivieren.":
+        {"en": "No CBAM for this item if the origin is correct — keep the proof of origin (e.g. supplier’s declaration)."},
+})
+
 def tr(text, lang, **kw):
     """Translate a German UI text and fill its {placeholders}."""
     s = T.get(text, {}).get(lang, text)

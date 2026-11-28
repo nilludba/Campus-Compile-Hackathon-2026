@@ -64,21 +64,24 @@ def _doc_findings(lines):
     odd = [l for l in lines if _present(l.get("cn")) and _verdict(l.get("cn")) is False and _suggests_cbam(l.get("description"))]
     if odd:
         add("code_vs_description", "medium", item=odd[0].get("description"), cn=odd[0].get("cn"))
-    if [l for l in annex if not _present(l.get("net_mass_kg"))]:
-        add("cbam_no_mass", "high", n=sum(1 for l in annex if not _present(l.get("net_mass_kg"))))
-    if [l for l in annex if not _present(l.get("origin"))]:
-        add("cbam_no_origin", "high", n=sum(1 for l in annex if not _present(l.get("origin"))))
+    no_mass = [l for l in annex if not _present(l.get("net_mass_kg"))]
+    if no_mass:
+        add("cbam_no_mass", "high", n=len(no_mass), item=no_mass[0].get("description"))
+    no_origin = [l for l in annex if not _present(l.get("origin"))]
+    if no_origin:
+        add("cbam_no_origin", "high", n=len(no_origin), item=no_origin[0].get("description"))
     origins = {l.get("origin") for l in annex if _present(l.get("origin"))}
     if seller:
         for o in sorted(origins):
             if o == seller:
                 continue
+            item = next(l.get("description") for l in annex if l.get("origin") == o)
             if origin_exemption(o) and seller not in EUROPE:  # e.g. Turkish seller, origin Germany
-                add("exempt_origin_foreign_seller", "medium", seller=seller, origin=o)
+                add("exempt_origin_foreign_seller", "medium", seller=seller, origin=o, item=item)
             elif not origin_exemption(o) and seller in EUROPE:  # e.g. Swiss trader, Chinese steel
-                add("cbam_origin_european_seller", "medium", seller=seller, origin=o)
+                add("cbam_origin_european_seller", "medium", seller=seller, origin=o, item=item)
             else:
-                add("seller_origin_differs", "low", seller=seller, origin=o)
+                add("seller_origin_differs", "low", seller=seller, origin=o, item=item)
     if ship and origins and ship not in origins and ship != seller:
         add("ship_from_differs", "low", ship=ship, origin=", ".join(sorted(origins)))
     if inco.upper().startswith("DDP") and annex:
@@ -92,9 +95,9 @@ def _doc_findings(lines):
     if not _present(first.get("supplier")):
         add("no_supplier", "low")
     real = [l for l in annex if not origin_exemption(l.get("origin"))]
-    if real and seller and seller not in EUROPE:
-        add("third_country_cbam", "info", seller=seller,
-            t=round(sum(l.get("net_mass_kg") or 0 for l in real) / 1000, 1))
+    real_t = round(sum(l.get("net_mass_kg") or 0 for l in real) / 1000, 1)
+    if real_t > 0 and seller and seller not in EUROPE:
+        add("third_country_cbam", "info", seller=seller, t=real_t)
     if annex and not real and origins:
         add("all_exempt", "info")
     return f

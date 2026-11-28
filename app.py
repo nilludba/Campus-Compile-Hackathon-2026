@@ -775,15 +775,15 @@ def risk_text(f):
         "no_cn": lambda: (_("{n} Position(en) ohne KN-Code.", **p), _("Ohne Code ist keine CBAM-Prüfung möglich.")),
         "code_vs_description": lambda: (_("KN-Code {cn} passt nicht zur Beschreibung „{item}“.", **p),
                                 _("Code prüfen — ein falscher Code kann CBAM-Waren verstecken.")),
-        "cbam_no_mass": lambda: (_("{n} CBAM-Position(en) ohne Nettogewicht.", **p),
+        "cbam_no_mass": lambda: (_("{n} CBAM-Position(en) ohne Nettogewicht, z. B. „{item}“.", **p),
                          _("Gewicht ergänzen — es zählt für die 50-t-Schwelle.")),
-        "cbam_no_origin": lambda: (_("{n} CBAM-Position(en) ohne Ursprungsland.", **p),
+        "cbam_no_origin": lambda: (_("{n} CBAM-Position(en) ohne Ursprungsland, z. B. „{item}“.", **p),
                            _("Ursprung klären — er entscheidet, ob CBAM gilt und welcher Standardwert zählt.")),
-        "exempt_origin_foreign_seller": lambda: (_("Verkäufer in {seller}, Ursprung der Ware {origin}.", **p),
-                                         _("Kein CBAM, wenn der Ursprung stimmt — Ursprungsnachweis (z. B. Lieferantenerklärung) archivieren.")),
-        "cbam_origin_european_seller": lambda: (_("Verkäufer in {seller}, Ware aber mit Ursprung {origin}.", **p),
+        "exempt_origin_foreign_seller": lambda: (_("Verkäufer in {seller}, aber „{item}“ mit Ursprung {origin}.", **p),
+                                         _("Für diese Position kein CBAM, wenn der Ursprung stimmt — Ursprungsnachweis (z. B. Lieferantenerklärung) archivieren.")),
+        "cbam_origin_european_seller": lambda: (_("Verkäufer in {seller}, aber „{item}“ mit Ursprung {origin}.", **p),
                                         _("Trotz europäischem Lieferanten gilt CBAM — der Ursprung zählt, nicht der Sitz des Lieferanten.")),
-        "seller_origin_differs": lambda: (_("Verkäufer in {seller}, Ursprung der Ware {origin}.", **p),
+        "seller_origin_differs": lambda: (_("Verkäufer in {seller}, „{item}“ mit Ursprung {origin}.", **p),
                                   _("Handelsgeschäft? Ursprungsangabe vom Lieferanten bestätigen lassen.")),
         "ship_from_differs": lambda: (_("Versand aus {ship}, Ursprung {origin}.", **p),
                               _("Transit oder Lager in einem anderen Land? Ursprung und Weg dokumentieren.")),
@@ -810,7 +810,8 @@ def _risk_explain(findings_json, lang):
     """Plain-language summary of the findings - the AI rewords, it adds no facts."""
     prompt = ("Erkläre einem Kleinunternehmer in 2-3 einfachen Sätzen auf " + ("Englisch" if lang == "en" else "Deutsch")
               + ", was diese Prüfergebnisse zu einer Rechnung bedeuten und was er zuerst tun sollte. Nutze NUR diese "
-              "Punkte, erfinde nichts, keine Zahlen, die nicht darin stehen:\n" + findings_json)
+              "Punkte, erfinde nichts, keine Zahlen, die nicht darin stehen. Ordne jeden Punkt der genannten "
+              "Position zu und verallgemeinere nicht auf die ganze Rechnung:\n" + findings_json)
     reply = _agent_post({"contents": [{"role": "user", "parts": [{"text": prompt}]}],
                          "generationConfig": {"temperature": 0.2}}, gemini_key())
     return "".join(x.get("text", "") for x in reply["candidates"][0]["content"].get("parts", [])).strip()
