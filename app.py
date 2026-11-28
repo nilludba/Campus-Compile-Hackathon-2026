@@ -126,6 +126,11 @@ div[data-testid="stMetricLabel"] p { color: #6E6E73; }
 .risk-f span:not(.dot) { color: #6E6E73; font-size: .92rem; }
 .risk-q { border-collapse: collapse; font-size: .9rem; }
 .risk-q td { padding: .15rem 1.2rem .15rem 0; border-bottom: 1px solid rgba(29,29,31,.06); }
+.st-key-cta_own button { min-height: 3.4rem; border-radius: 12px; }
+.st-key-cta_own button p { font-size: 1.15rem; font-weight: 600; }
+.st-key-cta_demo { display: flex; justify-content: center; }
+.st-key-cta_demo button { min-height: 2.1rem; padding: .25rem 1rem; }
+.st-key-cta_demo button p { font-size: .9rem; }
 .cta-trust { text-align: center; color: #424245; font-size: .88rem; margin-top: .7rem; }
 .next-step { background: #FFFFFF; border: 1px solid rgba(29,29,31,.1); border-left: 6px solid var(--c); border-radius: 14px;
   padding: 1.1rem 1.3rem; margin: 1.4rem 0 .6rem; }
@@ -408,11 +413,12 @@ if page == "faq":
 if page == "home":
     st.markdown(INTRO_CSS, unsafe_allow_html=True)
     hero()
-    _pad_l, own, demo, _pad_r = st.columns([0.5, 1, 1, 0.5])
+    _pad_l, own, _pad_r = st.columns([1, 1.6, 1])  # primary big on top, example small below it
+    demo = own
     if own.button(_("Eigene Rechnungen prüfen"), type="primary", width="stretch", key="cta_own"):
         start_own()
         go("tool")
-    if demo.button(_("Beispiel ansehen – 30 Sekunden"), width="stretch", key="cta_demo"):
+    if demo.button(_("Beispiel ansehen – 30 Sekunden"), key="cta_demo"):
         start_demo()
         st.session_state["scroll_to_result"] = True
         go("tool")
